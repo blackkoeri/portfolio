@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Upper Beas snowmelt model | Arjun Kumar</title>
+  <meta name="description" content="A Python version of NASA&#x27;s Snowmelt Runoff Model that simulates daily flow in the Upper Beas from 2014 to 2020 in one continuous run.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23102f54'/%3E%3Cpath d='M4 14h24c-3 7-7 9-12 9S7 21 4 14z' fill='%23f7d917'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="../index.html#home">Arjun Kumar</a>
+      <div class="links">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#certificates">Certificates</a>
+        <a href="../index.html#gallery">Gallery</a>
+        <a href="../index.html#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+<article>
+<header class="case-head"><div class="wrap case-grid">
+<div class="case-title"><a class="back" href="../index.html#projects">All projects</a>
+<h1>Simulating river flow from Himalayan snow</h1><p class="lead">A Python version of NASA's Snowmelt Runoff Model that simulates daily flow in the Upper Beas from 2014 to 2020 in one continuous run.</p></div>
+<div class="case-cover"><img src="../images/beas-terrain.jpg" width="615" height="590" alt="Coloured elevation map of the Himalayan terrain around the Beas basin"></div>
+</div></header>
+<div class="wrap"><ul class="numbers"><li><b>5,108 km²</b>basin above Pandoh Dam</li><li><b>2,557</b>days simulated without a break</li><li><b>0.74</b>mean R², calibration 2014–2018</li><li><b>0.60</b>mean R², validation 2019–2020</li></ul></div>
+<div class="wrap case-body">
+<aside><dl class="facts"><div><dt>When</dt><dd>Jan–May 2026</dd></div><div><dt>Type</dt><dd>Major Project II, team of two</dd></div><div><dt>Supervisor</dt><dd>Dr Mohit Kumar</dd></div><div><dt>Tools</dt><dd>Python, QGIS, SAGA GIS, ArcGIS, WinSRM</dd></div><div><dt>Data</dt><dd>ASTER and SRTM elevation, MODIS snow cover, IMD rainfall, NASA POWER temperature, BBMB discharge</dd></div></dl></aside>
+<div class="story">
+<section><h2>The problem</h2>
+<p>The Beas depends on snowmelt in spring and on monsoon rain in summer. Knowing how much water will reach Pandoh Dam matters for reservoir operation, irrigation and flood warning.</p>
+<p>The usual tool for this, WinSRM, runs one calendar year at a time, so the state of the river is lost every 31 December. We rebuilt the model in Python so that seven years run as one.</p></section>
+<section><h2>Mapping the basin</h2>
+<p>We merged elevation tiles in QGIS, then filled false hollows and traced the drainage in SAGA GIS. This gave a 5,108 km² basin, from 840 m to about 6,550 m, which we split into nine elevation zones.</p>
+<div class="figs two">
+<figure><button class="zoom" type="button" data-full="../images/beas-terrain.jpg" data-caption="Corrected elevation model in SAGA GIS"><img src="../images/thumbs/beas-terrain.jpg" width="615" height="590" loading="lazy" alt="Elevation map with low ground in blue and high ground in orange"></button><figcaption>Corrected elevation model in SAGA GIS</figcaption></figure>
+<figure><button class="zoom" type="button" data-full="../images/beas-watershed.jpg" data-caption="Watersheds traced from the elevation model"><img src="../images/thumbs/beas-watershed.jpg" width="644" height="760" loading="lazy" alt="Map with separate watersheds in blue, cyan, orange and red"></button><figcaption>Watersheds traced from the elevation model</figcaption></figure>
+</div>
+<div class="split">
+<figure><button class="zoom" type="button" data-full="../images/beas-dem.jpg" data-caption="Elevation of the Beas basin above Pandoh Dam"><img src="../images/beas-dem.jpg" width="710" height="628" loading="lazy" alt="Greyscale elevation map cut to the outline of the basin"></button><figcaption>Elevation of the Beas basin above Pandoh Dam</figcaption></figure>
+<div class="table-box"><table><caption>Elevation zones</caption><thead><tr><th scope="col">Zone</th><th scope="col">Elevation (m)</th><th scope="col">Area (km²)</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td>840–1,400</td><td>192</td></tr>
+<tr><th scope="row">2</th><td>1,400–2,100</td><td>702</td></tr>
+<tr><th scope="row">3</th><td>2,100–2,700</td><td>831</td></tr>
+<tr><th scope="row">4</th><td>2,700–3,300</td><td>802</td></tr>
+<tr><th scope="row">5</th><td>3,300–3,900</td><td>649</td></tr>
+<tr><th scope="row">6</th><td>3,900–4,500</td><td>774</td></tr>
+<tr><th scope="row">7</th><td>4,500–5,100</td><td>793</td></tr>
+<tr><th scope="row">8</th><td>5,100–5,700</td><td>347</td></tr>
+<tr><th scope="row">9</th><td>5,700–6,550</td><td>18</td></tr>
+</tbody></table></div>
+</div></section>
+<section><h2>Tracking the snow</h2>
+<p>MODIS satellite images show how much of each zone is under snow every eight days. We filled the gaps to get a daily value. Low zones lose their snow early in the year, while the highest zones stay white almost all year.</p>
+<div class="figs two">
+<figure><button class="zoom" type="button" data-full="../images/beas-snow-zones.jpg" data-caption="Snow cover through the year in each of the nine zones"><img src="../images/thumbs/beas-snow-zones.jpg" width="760" height="538" loading="lazy" alt="Nine small line charts of snow cover by month, one for each elevation zone"></button><figcaption>Snow cover through the year in each of the nine zones</figcaption></figure>
+<figure><button class="zoom" type="button" data-full="../images/beas-snow-average.jpg" data-caption="Average snow cover, 2014–2020"><img src="../images/thumbs/beas-snow-average.jpg" width="760" height="471" loading="lazy" alt="Line chart of average snow cover falling from winter to late summer and rising again"></button><figcaption>Average snow cover, 2014–2020</figcaption></figure>
+</div></section>
+<section><h2>How the model works</h2>
+<p>For each day and each zone, the model adds melt from snow and runoff from rain, then blends the total with the previous day's flow. Temperature falls by 0.57 °C for every 100 m of height, and melt takes 18 hours to reach the outlet.</p>
+<p>We found how quickly the river drops after a dry spell by plotting each day's flow against the next.</p>
+<div class="figs one narrow">
+<figure><button class="zoom" type="button" data-full="../images/beas-recession.jpg" data-caption="Each day&#x27;s flow plotted against the next day&#x27;s flow"><img src="../images/thumbs/beas-recession.jpg" width="760" height="424" loading="lazy" alt="Scatter plot with points rising along a straight line"></button><figcaption>Each day&#x27;s flow plotted against the next day&#x27;s flow</figcaption></figure>
+</div></section>
+<section><h2>Results, year by year</h2>
+<p>The model was tuned on 2014–2018. The same settings were then tested on 2019 and 2020. Choose a year to compare the measured and computed flow.</p>
+<div class="years"><div class="tabs" role="group" aria-label="Choose a year"><button type="button" data-panel="y2014" aria-pressed="false">2014</button><button type="button" data-panel="y2015" aria-pressed="false">2015</button><button type="button" data-panel="y2016" aria-pressed="true">2016</button><button type="button" data-panel="y2017" aria-pressed="false">2017</button><button type="button" data-panel="y2018" aria-pressed="false">2018</button><button type="button" data-panel="y2019" aria-pressed="false">2019</button><button type="button" data-panel="y2020" aria-pressed="false">2020</button></div>
+<div class="panel" id="y2014" hidden>
+<button class="zoom" type="button" data-full="../images/beas-2014.jpg" data-caption="Measured and computed flow, 2014"><img src="../images/beas-2014.jpg" width="1800" height="749" loading="lazy" alt="Line chart of measured and computed daily flow at Pandoh Dam in 2014, with a measured peak of 1,014 cubic metres per second in July"></button>
+<dl class="readout"><div><dt>Phase</dt><dd>Calibration</dd></div><div><dt>R²</dt><dd>0.60</dd></div><div><dt>Volume error</dt><dd>−2.5%</dd></div><div><dt>Measured peak</dt><dd>1,014 m³/s</dd></div><div><dt>Computed peak</dt><dd>921 m³/s</dd></div><div><dt>Peak month</dt><dd>July</dd></div></dl>
+</div><div class="panel" id="y2015" hidden>
+<button class="zoom" type="button" data-full="../images/beas-2015.jpg" data-caption="Measured and computed flow, 2015"><img src="../images/beas-2015.jpg" width="1800" height="749" loading="lazy" alt="Line chart of measured and computed daily flow at Pandoh Dam in 2015, with a measured peak of 1,045 cubic metres per second in August"></button>
+<dl class="readout"><div><dt>Phase</dt><dd>Calibration</dd></div><div><dt>R²</dt><dd>0.70</dd></div><div><dt>Volume error</dt><dd>+23.5%</dd></div><div><dt>Measured peak</dt><dd>1,045 m³/s</dd></div><div><dt>Computed peak</dt><dd>932 m³/s</dd></div><div><dt>Peak month</dt><dd>August</dd></div></dl>
+</div><div class="panel" id="y2016">
+<button class="zoom" type="button" data-full="../images/beas-2016.jpg" data-caption="Measured and computed flow, 2016"><img src="../images/beas-2016.jpg" width="1800" height="749" loading="lazy" alt="Line chart of measured and computed daily flow at Pandoh Dam in 2016, with a measured peak of 1,150 cubic metres per second in August"></button>
+<dl class="readout"><div><dt>Phase</dt><dd>Calibration</dd></div><div><dt>R²</dt><dd>0.86</dd></div><div><dt>Volume error</dt><dd>+2.7%</dd></div><div><dt>Measured peak</dt><dd>1,150 m³/s</dd></div><div><dt>Computed peak</dt><dd>922 m³/s</dd></div><div><dt>Peak month</dt><dd>August</dd></div></dl>
+</div><div class="panel" id="y2017" hidden>
+<button class="zoom" type="button" data-full="../images/beas-2017.jpg" data-caption="Measured and computed flow, 2017"><img src="../images/beas-2017.jpg" width="1800" height="749" loading="lazy" alt="Line chart of measured and computed daily flow at Pandoh Dam in 2017, with a measured peak of 1,094 cubic metres per second in July"></button>
+<dl class="readout"><div><dt>Phase</dt><dd>Calibration</dd></div><div><dt>R²</dt><dd>0.78</dd></div><div><dt>Volume error</dt><dd>+22.4%</dd></div><div><dt>Measured peak</dt><dd>1,094 m³/s</dd></div><div><dt>Computed peak</dt><dd>978 m³/s</dd></div><div><dt>Peak month</dt><dd>July</dd></div></dl>
+</div><div class="panel" id="y2018" hidden>
+<button class="zoom" type="button" data-full="../images/beas-2018.jpg" data-caption="Measured and computed flow, 2018"><img src="../images/beas-2018.jpg" width="1800" height="749" loading="lazy" alt="Line chart of measured and computed daily flow at Pandoh Dam in 2018, with a measured peak of 1,223 cubic metres per second in August"></button>
+<dl class="readout"><div><dt>Phase</dt><dd>Calibration</dd></div><div><dt>R²</dt><dd>0.76</dd></div><div><dt>Volume error</dt><dd>+20.4%</dd></div><div><dt>Measured peak</dt><dd>1,223 m³/s</dd></div><div><dt>Computed peak</dt><dd>835 m³/s</dd></div><div><dt>Peak month</dt><dd>August</dd></div></dl>
+</div><div class="panel" id="y2019" hidden>
+<button class="zoom" type="button" data-full="../images/beas-2019.jpg" data-caption="Measured and computed flow, 2019"><img src="../images/beas-2019.jpg" width="1800" height="749" loading="lazy" alt="Line chart of measured and computed daily flow at Pandoh Dam in 2019, with a measured peak of 2,556 cubic metres per second in August"></button>
+<dl class="readout"><div><dt>Phase</dt><dd>Validation</dd></div><div><dt>R²</dt><dd>0.64</dd></div><div><dt>Volume error</dt><dd>+35.4%</dd></div><div><dt>Measured peak</dt><dd>2,556 m³/s</dd></div><div><dt>Computed peak</dt><dd>1,159 m³/s</dd></div><div><dt>Peak month</dt><dd>August</dd></div></dl>
+</div><div class="panel" id="y2020" hidden>
+<button class="zoom" type="button" data-full="../images/beas-2020.jpg" data-caption="Measured and computed flow, 2020"><img src="../images/beas-2020.jpg" width="1800" height="749" loading="lazy" alt="Line chart of measured and computed daily flow at Pandoh Dam in 2020, with a measured peak of 906 cubic metres per second in August"></button>
+<dl class="readout"><div><dt>Phase</dt><dd>Validation</dd></div><div><dt>R²</dt><dd>0.57</dd></div><div><dt>Volume error</dt><dd>+27.3%</dd></div><div><dt>Measured peak</dt><dd>906 m³/s</dd></div><div><dt>Computed peak</dt><dd>775 m³/s</dd></div><div><dt>Peak month</dt><dd>August</dd></div></dl>
+</div></div>
+<p class="note">A positive volume error means the model computed less water than was measured.</p></section>
+<section><h2>What I learned</h2>
+<p>The model found the right peak month in all seven years, but it usually computed too little water. In the August 2019 cloudburst it reached 1,159 m³/s against a measured 2,556 m³/s. A daily temperature model can follow the seasons, but it can't capture an extreme flood on its own.</p>
+<p>The next steps would be to add glacier melt and to feed the model with live snow, rain and temperature data for forecasts.</p></section></div>
+</div>
+<nav class="wrap pager" aria-label="More projects">
+<a href="concrete-canoe.html"><span>Previous project</span>Buoyancé concrete canoe</a>
+<a href="green-roofs.html"><span>Next project</span>Green roofs at PGIMER</a>
+</nav></article>
+  </main>
+  <footer class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <h2>Contact</h2>
+        <p>I'd be glad to hear about work or research in floods, rivers and drainage.</p>
+      </div>
+      <ul class="contact-list">
+        <li><span>Email</span><a href="mailto:arjunkumar.pec@gmail.com">arjunkumar.pec@gmail.com</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/arjun-kumar-8832bb315" target="_blank" rel="noopener">arjun-kumar-8832bb315</a></li>
+        <li><span>GitHub</span><a href="https://github.com/blackkoeri" target="_blank" rel="noopener">blackkoeri</a></li>
+      </ul>
+    </div>
+  </footer>
+  <dialog id="viewer" aria-label="Enlarged image">
+    <img src="data:," alt="">
+    <div class="viewer-bar">
+      <p></p>
+      <div class="viewer-buttons">
+        <button type="button" data-go="-1">Previous</button>
+        <button type="button" data-go="1">Next</button>
+        <button type="button" data-close>Close</button>
+      </div>
+    </div>
+  </dialog>
+  <script src="../script.js"></script>
+</body>
+</html>

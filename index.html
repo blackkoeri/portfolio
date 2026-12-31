@@ -5,12 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Arjun Kumar | Civil Engineer, Water and Floods</title>
   <meta name="description" content="Portfolio of Arjun Kumar, a civil engineer from Punjab Engineering College working on flood, drainage and river modelling.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23123a66'/%3E%3Cpath d='M4 14h24c-3 7-7 9-12 9S7 21 4 14z' fill='%23f7d917'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23102f54'/%3E%3Cpath d='M4 14h24c-3 7-7 9-12 9S7 21 4 14z' fill='%23f7d917'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="skip" href="#about">Skip to content</a>
-
+  <a class="skip" href="#main">Skip to content</a>
   <header class="top">
     <nav class="wrap nav" aria-label="Main">
       <a class="brand" href="#home">Arjun Kumar</a>
@@ -23,21 +22,18 @@
       </div>
     </nav>
   </header>
-
-  <main>
+  <main id="main">
     <section class="hero" id="home">
-      <div class="wrap hero-text">
+      <div class="hero-text">
         <h1>Arjun Kumar</h1>
-        <p class="lead">Civil engineer following floodwater from the soil, through the city, to the river.</p>
+        <p class="lead">Civil engineer working on floods, rivers and drainage.</p>
+        <p class="sub">I model how water moves through soil, cities and mountain basins, and I have seen flood protection built on site.</p>
         <div class="actions">
           <a class="button" href="#projects">See my projects</a>
           <a class="button quiet" href="#contact">Contact me</a>
         </div>
       </div>
-      <figure class="hero-photo">
-        <img src="images/canoe-lifting.jpg" width="1280" height="960" alt="A blue and grey concrete canoe with the name Buoyancé painted in yellow, resting on a steel frame while students set up lifting gear">
-        <figcaption class="wrap">Buoyancé, our 6 m concrete canoe, at Punjab Engineering College in March 2026</figcaption>
-      </figure>
+      <div class="hero-photo"><img src="images/canoe-launch.jpg" width="1050" height="1400" alt="Arjun&#x27;s team standing in a pool on both sides of their concrete canoe"></div>
     </section>
 
     <!-- ABOUT ME -->
@@ -55,165 +51,142 @@
           <div><dt>Languages</dt><dd>Hindi and English</dd></div>
         </dl>
       </div>
-
-      <div class="columns">
-        <div>
-          <h3>Experience</h3>
-          <ul class="roles">
-            <li><strong>Physics Tutor</strong><span>Aakash Educational Services, Noida</span><span>Jul–Sep 2026</span></li>
-            <li><strong>Site Training Intern</strong><span>Greater Mohali Area Development Authority (GMADA)</span><span>Jan–Jul 2025</span></li>
-            <li><strong>Creative Head</strong><span>ASCE Student Chapter, PEC</span><span>2025–26</span></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Skills</h3>
-          <dl class="skills">
-            <div><dt>Water modelling</dt><dd>Snowmelt Runoff Model, EPA-SWMM, infiltration models</dd></div>
-            <div><dt>GIS</dt><dd>QGIS, ArcGIS, SAGA GIS, MODIS snow cover, elevation models</dd></div>
-            <div><dt>Data</dt><dd>Python, SQL, Power BI, Tableau, Excel</dd></div>
-            <div><dt>Field and design</dt><dd>Total station, auto-level, concrete testing, AutoCAD, STAAD.Pro</dd></div>
-          </dl>
-        </div>
-      </div>
     </section>
 
     <!-- PROJECTS -->
     <section class="band" id="projects">
       <div class="wrap section">
         <h2>Projects</h2>
+        <p class="intro">Open a project to see the method, the results and more images.</p>
+        <div class="cards">
+        <a class="card" href="projects/beas-snowmelt.html">
+          <div class="card-image"><img src="images/beas-terrain.jpg" width="615" height="590" loading="lazy" alt="Coloured elevation map of the Himalayan terrain around the Beas basin"></div>
+          <div class="card-text">
+            <p class="field">River basin</p>
+            <h3>Upper Beas snowmelt model</h3>
+            <p>A Python version of NASA's Snowmelt Runoff Model, run over seven years of daily flow at Pandoh Dam.</p>
+            <p class="key">0.74 mean R² in calibration</p>
+          </div>
+        </a>
+        <a class="card" href="projects/green-roofs.html">
+          <div class="card-image"><img src="images/pgimer-map.jpg" width="936" height="526" loading="lazy" alt="QGIS map of the PGIMER campus with rooftops marked in brown"></div>
+          <div class="card-text">
+            <p class="field">City</p>
+            <h3>Green roofs at PGIMER</h3>
+            <p>A drainage model of 26 campus rooftops in Chandigarh, tested with and without green roofs through a full monsoon.</p>
+            <p class="key">28% less surface runoff</p>
+          </div>
+        </a>
+        <a class="card" href="projects/infiltration.html">
+          <div class="card-image"><img src="images/thumbs/soil-rings.jpg" width="760" height="595" loading="lazy" alt="A double-ring infiltrometer filled with water in bare soil"></div>
+          <div class="card-text">
+            <p class="field">Soil</p>
+            <h3>Infiltration on the PEC campus</h3>
+            <p>Field tests at four campus sites, used to judge three standard models of how water soaks into soil.</p>
+            <p class="key">Philip's model fitted best</p>
+          </div>
+        </a>
+        <a class="card" href="projects/gmada-bridge.html">
+          <div class="card-image"><img src="images/thumbs/bridge-girders.jpg" width="570" height="760" loading="lazy" alt="Rows of precast concrete girders seen from under the bridge"></div>
+          <div class="card-text">
+            <p class="field">On site</p>
+            <h3>River bridge at New Chandigarh</h3>
+            <p>Site training on a 180 m, eight-span bridge with scour protection and box drains at New Chandigarh.</p>
+            <p class="key">180 m bridge, eight spans</p>
+          </div>
+        </a>
+        <a class="card" href="projects/concrete-canoe.html">
+          <div class="card-image"><img src="images/thumbs/canoe-celebration.jpg" width="760" height="570" loading="lazy" alt="Five team members celebrating in the pool in front of the canoe"></div>
+          <div class="card-text">
+            <p class="field">Competition</p>
+            <h3>Buoyancé concrete canoe</h3>
+            <p>A 6 m canoe in lightweight concrete that took second place overall at the 2026 ASCE India Student Symposium.</p>
+            <p class="key">First place, technical presentation</p>
+          </div>
+        </a>
+        </div>
+      </div>
+    </section>
 
-        <article class="project">
-          <div class="project-text">
-            <p class="scale">River basin</p>
-            <h3>Snowmelt and rainfall runoff in the Upper Beas</h3>
-            <p>I worked in a team of two to build a Python version of NASA's Snowmelt Runoff Model. It simulates daily flow at Pandoh Dam without a break from 2014 to 2020, while the original tool runs one year at a time.</p>
-            <p>The peak-flow month was right in all seven years. The model also showed its limits: in the August 2019 cloudburst flood it reached less than half of the observed peak.</p>
-            <ul class="numbers">
-              <li><b>5,108 km²</b> basin in nine elevation zones</li>
-              <li><b>0.74</b> mean R² in calibration</li>
-              <li><b>0.60</b> mean R² in validation</li>
-            </ul>
-            <p class="meta">Jan–May 2026. Python, QGIS, SAGA GIS, ArcGIS, WinSRM</p>
-          </div>
-          <figure>
-            <button class="zoom" type="button"><img src="images/beas-hydrograph.jpg" width="1800" height="750" loading="lazy" alt="Line chart of measured and computed daily river flow at Pandoh Dam in 2016. Both rise from about 50 to around 1,000 cubic metres per second in August."></button>
-            <figcaption>Measured and computed flow in 2016, the best year (R² 0.86)</figcaption>
-          </figure>
-        </article>
-
-        <article class="project">
-          <div class="project-text">
-            <p class="scale">City</p>
-            <h3>Green roofs to relieve stormwater drains</h3>
-            <p>With one teammate, I mapped 26 rooftops on the PGIMER campus in Chandigarh and modelled its drainage network. We compared the existing roofs with full green-roof cover over the 2024 monsoon.</p>
-            <ul class="numbers">
-              <li><b>28%</b> less surface runoff</li>
-              <li><b>29%</b> less flooding volume</li>
-              <li><b>9 ha</b> of roof mapped</li>
-            </ul>
-            <p class="meta">Aug–Dec 2025. EPA-SWMM, QGIS. Results are simulated.</p>
-          </div>
-          <figure>
-            <button class="zoom" type="button"><img src="images/pgimer-map.jpg" width="936" height="526" loading="lazy" alt="QGIS map of the PGIMER campus with the studied rooftops marked in brown"></button>
-            <figcaption>Rooftops mapped in QGIS</figcaption>
-          </figure>
-        </article>
-
-        <article class="project">
-          <div class="project-text">
-            <p class="scale">Soil</p>
-            <h3>Which infiltration model fits the ground?</h3>
-            <p>Our team of four measured how fast water soaks into the ground at four places on the PEC campus, using a double-ring infiltrometer. We then tested three standard models against the readings. Philip's model fitted best.</p>
-            <p class="meta">Jul–Dec 2024. Fieldwork, Excel. Graded A+.</p>
-          </div>
-          <div class="table-box">
-            <table>
-              <caption>Average fit across four sites</caption>
-              <thead><tr><th scope="col">Model</th><th scope="col">Error (RMSE, cm/h)</th><th scope="col">Correlation</th></tr></thead>
-              <tbody>
-                <tr class="best"><th scope="row">Philip</th><td>1.58</td><td>0.91</td></tr>
-                <tr><th scope="row">Green-Ampt</th><td>2.51</td><td>0.61</td></tr>
-                <tr><th scope="row">Horton</th><td>2.68</td><td>0.71</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </article>
-
-        <article class="project">
-          <div class="project-text">
-            <p class="scale">Competition</p>
-            <h3>Buoyancé, a concrete canoe that floats</h3>
-            <p>I helped design and build a 6 m canoe with walls 30 mm thick. It uses lightweight concrete, with about 40% of the cement replaced by industrial by-products.</p>
-            <p>The team came second overall at the 2026 ASCE India Student Symposium and won first place for the technical presentation. We qualified for the ASCE finals in West Virginia, USA.</p>
-            <p class="meta">Mar 2026. ASCE Student Chapter, PEC</p>
-          </div>
-          <figure>
-            <button class="zoom" type="button"><img src="images/canoe-celebration.jpg" width="1280" height="960" loading="lazy" alt="Five team members celebrating in a pool with the canoe behind them"></button>
-            <figcaption>The team in the test pool</figcaption>
-          </figure>
-        </article>
-
-        <article class="project">
-          <div class="project-text">
-            <p class="scale">On site</p>
-            <h3>A river bridge at New Chandigarh</h3>
-            <p>During my GMADA internship I trained on a 180 m bridge with eight spans. It replaces a river crossing that used to flood in the monsoon.</p>
-            <p>I took part in soil testing, piling, girder erection, deck casting and drainage work. I also checked concrete cube results, reinforcement and levels, and saw how stone pitching and toe walls protect a bridge from scour.</p>
-            <p class="meta">Jan–Jul 2025. Total station, auto-level, concrete testing</p>
-          </div>
-          <figure>
-            <button class="zoom" type="button"><img src="images/bridge-pump.jpg" width="1400" height="1050" loading="lazy" alt="A concrete pump and mixer truck working beside the bridge deck"></button>
-            <figcaption>Concrete pumping at the bridge deck</figcaption>
-          </figure>
-        </article>
+    <!-- EXPERIENCE AND SKILLS -->
+    <section class="wrap section" id="experience">
+      <div class="columns">
+        <div>
+          <h2>Experience</h2>
+          <ol class="timeline">
+            <li><p class="when">Jul–Sep 2026</p><h3>Physics Tutor</h3><p class="where">Aakash Educational Services, Noida</p><p>Planned and taught physics classes for students preparing for engineering entrance exams.</p></li>
+            <li><p class="when">Jan–Jul 2025</p><h3>Site Training Intern</h3><p class="where">Greater Mohali Area Development Authority</p><p>Trained on a 180 m river bridge, from soil testing and piling to deck casting. <a href="projects/gmada-bridge.html">See the bridge</a></p></li>
+            <li><p class="when">2025–2026</p><h3>Creative Head</h3><p class="where">ASCE Student Chapter, PEC</p><p>Led design and content for events and sponsorship proposals, after a year as Creative Sub-Head.</p></li>
+          </ol>
+        </div>
+        <div>
+          <h2>Skills</h2>
+          <dl class="skills">
+            <div><dt>Water modelling</dt><dd>Snowmelt Runoff Model, EPA-SWMM, infiltration models, calibration and validation</dd></div>
+            <div><dt>GIS and remote sensing</dt><dd>QGIS, ArcGIS, SAGA GIS, MODIS snow cover, watershed delineation</dd></div>
+            <div><dt>Programming and data</dt><dd>Python (NumPy, Pandas, Matplotlib), SQL, Power BI, Tableau, Excel</dd></div>
+            <div><dt>Field and design</dt><dd>Total station, auto-level, concrete testing, infiltrometer, AutoCAD, STAAD.Pro</dd></div>
+          </dl>
+        </div>
       </div>
     </section>
 
     <!-- CERTIFICATES -->
-    <section class="wrap section" id="certificates">
+    <section class="band" id="certificates">
+      <div class="wrap section">
       <h2>Certificates and awards</h2>
       <div class="certificates">
-        <!-- To add a certificate: copy from <figure> to </figure>, then change the image name, alt text and caption. -->
+        <!-- To add a certificate: copy from <figure> to </figure>, then change both image names, the captions and the alt text. -->
         <figure>
-          <button class="zoom" type="button"><img src="images/certificate-asce.jpg" width="1301" height="1080" loading="lazy" alt="ASCE Concrete Canoe Competition certificate: Technical Presentation, First Place, 2026 ASCE India Student Symposium"></button>
+          <button class="zoom" type="button" data-full="images/certificate-asce.jpg" data-caption="Technical Presentation, First Place, 2026"><img src="images/certificate-asce.jpg" width="1301" height="1080" loading="lazy" alt="ASCE Concrete Canoe Competition certificate: Technical Presentation, First Place, 2026 ASCE India Student Symposium"></button>
           <figcaption><strong>Technical Presentation, First Place</strong>ASCE Concrete Canoe Competition, 2026 (team award)</figcaption>
         </figure>
         <!-- Paste new certificates here. -->
         <div class="award">
           <h3>Second place overall</h3>
           <p>Concrete Canoe Competition, 2026 ASCE India Student Symposium. Awarded to the Punjab Engineering College team.</p>
+          <p><a href="projects/concrete-canoe.html">See the canoe project</a></p>
         </div>
+      </div>
       </div>
     </section>
 
     <!-- GALLERY -->
-    <section class="band" id="gallery">
-      <div class="wrap section">
-        <h2>Gallery</h2>
-        <p class="hint">Select a photo to enlarge it.</p>
-        <div class="gallery">
-          <button class="zoom" type="button" data-caption="Launching the canoe at the ASCE India Student Symposium, 2026"><img src="images/canoe-launch.jpg" width="1050" height="1400" loading="lazy" alt="Students standing in a pool on both sides of the concrete canoe"></button>
-          <button class="zoom" type="button" data-caption="The canoe team at PEC"><img src="images/canoe-team.jpg" width="1400" height="1050" loading="lazy" alt="Students and faculty posing in front of the canoe"></button>
-          <button class="zoom" type="button" data-caption="Buoyancé in the water"><img src="images/canoe-name.jpg" width="960" height="1280" loading="lazy" alt="The name Buoyancé in yellow paint on the side of the canoe"></button>
-          <button class="zoom" type="button" data-caption="Lifting the canoe in the workshop"><img src="images/canoe-workshop.jpg" width="1050" height="1400" loading="lazy" alt="The canoe held by yellow straps from a lifting frame"></button>
-          <button class="zoom" type="button" data-caption="Precast girders seen from under the bridge"><img src="images/bridge-girders.jpg" width="1050" height="1400" loading="lazy" alt="Rows of concrete girders resting on bridge piers"></button>
-          <button class="zoom" type="button" data-caption="Stone pitching that protects the bridge from scour"><img src="images/bridge-pitching.jpg" width="1050" height="1400" loading="lazy" alt="Slope below the bridge covered with stones"></button>
-          <button class="zoom" type="button" data-caption="Girder ends on a pier cap"><img src="images/bridge-pier.jpg" width="1050" height="1400" loading="lazy" alt="Concrete girders meeting over a pier cap with exposed steel bars"></button>
-          <button class="zoom" type="button" data-caption="Steel reinforcement before concreting"><img src="images/bridge-deck.jpg" width="1050" height="1400" loading="lazy" alt="A grid of steel reinforcement laid flat on site"></button>
-          <button class="zoom" type="button" data-caption="Total station used for site levels"><img src="images/total-station.jpg" width="1050" height="1400" loading="lazy" alt="A yellow total station on the road"></button>
-          <button class="zoom" type="button" data-caption="Explaining a project at the PEC open house"><img src="images/openhouse-talk.jpg" width="750" height="799" loading="lazy" alt="A presenter pointing to a project poster in front of visiting students"></button>
-          <button class="zoom" type="button" data-caption="Project poster and slides at the open house"><img src="images/openhouse-poster.jpg" width="840" height="1400" loading="lazy" alt="A project poster on a board above a laptop showing slides"></button>
-          <button class="zoom" type="button" data-caption="At Punjab Engineering College, June 2026"><img src="images/pec-group.jpg" width="1400" height="1050" loading="lazy" alt="A group sitting in front of the PEC sign on campus"></button>
-        </div>
+    <section class="wrap section" id="gallery">
+      <h2>Gallery</h2>
+      <div class="tabs" role="group" aria-label="Filter photos">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="bridge" aria-pressed="false">Bridge site</button>
+        <button type="button" data-filter="field" aria-pressed="false">Fieldwork</button>
+        <button type="button" data-filter="canoe" aria-pressed="false">Canoe</button>
+        <button type="button" data-filter="open" aria-pressed="false">College</button>
+      </div>
+      <div class="gallery">
+          <button class="zoom" type="button" data-full="images/canoe-launch.jpg" data-caption="Launching the canoe at PEC, 2026" data-group="canoe"><img src="images/thumbs/canoe-launch.jpg" width="570" height="760" loading="lazy" alt="Students standing in a pool on both sides of the canoe"></button>
+          <button class="zoom" type="button" data-full="images/bridge-girders.jpg" data-caption="Precast girders seen from under the bridge" data-group="bridge"><img src="images/thumbs/bridge-girders.jpg" width="570" height="760" loading="lazy" alt="Rows of concrete girders under the deck"></button>
+          <button class="zoom" type="button" data-full="images/soil-reading.jpg" data-caption="Infiltration test on the PEC campus" data-group="field"><img src="images/thumbs/soil-reading.jpg" width="760" height="569" loading="lazy" alt="Two steel rings holding water, set in the ground"></button>
+          <button class="zoom" type="button" data-full="images/bridge-pour.jpg" data-caption="Pouring the bridge deck" data-group="bridge"><img src="images/thumbs/bridge-pour.jpg" width="570" height="760" loading="lazy" alt="Workers placing concrete onto steel reinforcement"></button>
+          <button class="zoom" type="button" data-full="images/openhouse-talk.jpg" data-caption="Explaining a project at the PEC open house" data-group="open"><img src="images/thumbs/openhouse-talk.jpg" width="713" height="760" loading="lazy" alt="A presenter pointing to a poster in front of visiting students"></button>
+          <button class="zoom" type="button" data-full="images/canoe-team.jpg" data-caption="The canoe team at PEC" data-group="canoe"><img src="images/thumbs/canoe-team.jpg" width="760" height="570" loading="lazy" alt="Students and faculty in front of the canoe"></button>
+          <button class="zoom" type="button" data-full="images/bridge-pitching.jpg" data-caption="Stone pitching that protects the bridge from scour" data-group="bridge"><img src="images/thumbs/bridge-pitching.jpg" width="570" height="760" loading="lazy" alt="Slope covered with stones under the bridge"></button>
+          <button class="zoom" type="button" data-full="images/total-station.jpg" data-caption="Total station used for site levels" data-group="field"><img src="images/thumbs/total-station.jpg" width="570" height="760" loading="lazy" alt="A yellow total station on the road"></button>
+          <button class="zoom" type="button" data-full="images/canoe-name.jpg" data-caption="Buoyancé in the water" data-group="canoe"><img src="images/thumbs/canoe-name.jpg" width="570" height="760" loading="lazy" alt="The name Buoyancé in yellow paint on the canoe"></button>
+          <button class="zoom" type="button" data-full="images/bridge-paving.jpg" data-caption="Laying the asphalt surface" data-group="bridge"><img src="images/thumbs/bridge-paving.jpg" width="570" height="760" loading="lazy" alt="A paver laying asphalt on the road"></button>
+          <button class="zoom" type="button" data-full="images/bridge-pier.jpg" data-caption="Girder ends on a pier cap" data-group="bridge"><img src="images/thumbs/bridge-pier.jpg" width="570" height="760" loading="lazy" alt="Concrete girders meeting over a pier cap"></button>
+          <button class="zoom" type="button" data-full="images/soil-rings.jpg" data-caption="Infiltrometer rings in bare soil" data-group="field"><img src="images/thumbs/soil-rings.jpg" width="760" height="595" loading="lazy" alt="Steel rings in dug soil"></button>
+          <button class="zoom" type="button" data-full="images/canoe-workshop.jpg" data-caption="Lifting the canoe in the workshop" data-group="canoe"><img src="images/thumbs/canoe-workshop.jpg" width="570" height="760" loading="lazy" alt="The canoe held by yellow straps"></button>
+          <button class="zoom" type="button" data-full="images/bridge-grading.jpg" data-caption="Grading the approach road" data-group="bridge"><img src="images/thumbs/bridge-grading.jpg" width="760" height="425" loading="lazy" alt="A yellow motor grader levelling earth"></button>
+          <button class="zoom" type="button" data-full="images/openhouse-poster.jpg" data-caption="Project poster and slides at the open house" data-group="open"><img src="images/thumbs/openhouse-poster.jpg" width="456" height="760" loading="lazy" alt="A project poster above a laptop"></button>
+          <button class="zoom" type="button" data-full="images/pec-group.jpg" data-caption="At Punjab Engineering College, June 2026" data-group="open"><img src="images/thumbs/pec-group.jpg" width="760" height="570" loading="lazy" alt="A group sitting in front of the PEC sign"></button>
       </div>
     </section>
   </main>
-
-  <!-- CONTACT -->
   <footer class="contact" id="contact">
-    <div class="wrap section">
-      <h2>Contact</h2>
-      <p class="lead">I'd be glad to hear about work or research in floods, rivers and drainage.</p>
+    <div class="wrap contact-grid">
+      <div>
+        <h2>Contact</h2>
+        <p>I'd be glad to hear about work or research in floods, rivers and drainage.</p>
+      </div>
       <ul class="contact-list">
         <li><span>Email</span><a href="mailto:arjunkumar.pec@gmail.com">arjunkumar.pec@gmail.com</a></li>
         <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/arjun-kumar-8832bb315" target="_blank" rel="noopener">arjun-kumar-8832bb315</a></li>
@@ -221,13 +194,17 @@
       </ul>
     </div>
   </footer>
-
   <dialog id="viewer" aria-label="Enlarged image">
-    <button class="close" type="button">Close</button>
     <img src="data:," alt="">
-    <p></p>
+    <div class="viewer-bar">
+      <p></p>
+      <div class="viewer-buttons">
+        <button type="button" data-go="-1">Previous</button>
+        <button type="button" data-go="1">Next</button>
+        <button type="button" data-close>Close</button>
+      </div>
+    </div>
   </dialog>
-
   <script src="script.js"></script>
 </body>
 </html>

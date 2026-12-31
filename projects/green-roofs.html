@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Green roofs at PGIMER | Arjun Kumar</title>
+  <meta name="description" content="A drainage model of the PGIMER campus in Chandigarh, comparing today&#x27;s roofs with full green-roof cover over the 2024 monsoon.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23102f54'/%3E%3Cpath d='M4 14h24c-3 7-7 9-12 9S7 21 4 14z' fill='%23f7d917'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="../index.html#home">Arjun Kumar</a>
+      <div class="links">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#certificates">Certificates</a>
+        <a href="../index.html#gallery">Gallery</a>
+        <a href="../index.html#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+<article>
+<header class="case-head"><div class="wrap case-grid">
+<div class="case-title"><a class="back" href="../index.html#projects">All projects</a>
+<h1>Green roofs to relieve city drains</h1><p class="lead">A drainage model of the PGIMER campus in Chandigarh, comparing today's roofs with full green-roof cover over the 2024 monsoon.</p></div>
+<div class="case-cover"><img src="../images/pgimer-map.jpg" width="936" height="526" alt="QGIS map of the PGIMER campus with rooftops marked in brown"></div>
+</div></header>
+<div class="wrap"><ul class="numbers"><li><b>26</b>rooftops mapped, about 9 ha</li><li><b>28%</b>less surface runoff</li><li><b>28%</b>less outflow to drains</li><li><b>29%</b>less flooding volume</li></ul></div>
+<div class="wrap case-body">
+<aside><dl class="facts"><div><dt>When</dt><dd>Aug–Dec 2025</dd></div><div><dt>Type</dt><dd>Major Project I, team of two</dd></div><div><dt>Supervisor</dt><dd>Dr Mohit Kumar</dd></div><div><dt>Tools</dt><dd>EPA-SWMM, QGIS</dd></div><div><dt>Period modelled</dt><dd>1 June to 1 October 2024, 624 mm of rain</dd></div></dl></aside>
+<div class="story">
+<section><h2>The problem</h2>
+<p>Hard roofs send nearly all their rain straight to the drains. On a large campus such as PGIMER, a heavy monsoon can overload a network that was built for less. We asked how much a layer of soil and plants on the roofs would help.</p></section>
+<section><h2>Building the model</h2>
+<p>We traced 26 rooftops in QGIS and brought them into EPA-SWMM as separate catchments, linked by a drainage network. Both cases used the same rainfall record and the same drains. Only the roofs changed.</p>
+<div class="figs two">
+<figure><button class="zoom" type="button" data-full="../images/pgimer-map.jpg" data-caption="Rooftops traced in QGIS, shown in brown"><img src="../images/thumbs/pgimer-map.jpg" width="760" height="427" loading="lazy" alt="Map of the PGIMER campus with rooftops in brown"></button><figcaption>Rooftops traced in QGIS, shown in brown</figcaption></figure>
+<figure><button class="zoom" type="button" data-full="../images/roof-network.jpg" data-caption="The same roofs and their drains in EPA-SWMM"><img src="../images/thumbs/roof-network.jpg" width="760" height="400" loading="lazy" alt="Line drawing of roof outlines joined by drainage links"></button><figcaption>The same roofs and their drains in EPA-SWMM</figcaption></figure>
+</div>
+<div class="table-box"><table><caption>Green roof used in the model</caption><thead><tr><th scope="col">Layer</th><th scope="col">Depth</th><th scope="col">Role</th></tr></thead><tbody>
+<tr><th scope="row">Surface</th><td>50 mm</td><td>Holds water among the plants</td></tr>
+<tr><th scope="row">Soil</th><td>80 mm</td><td>Soaks up and slowly releases rain</td></tr>
+<tr><th scope="row">Drainage mat</th><td>20 mm</td><td>Carries extra water to the drain</td></tr>
+</tbody></table></div></section>
+<section><h2>Results</h2>
+<div class="table-box"><table><caption>June to October 2024</caption><thead><tr><th scope="col">Measure</th><th scope="col">Existing roofs</th><th scope="col">Green roofs</th><th scope="col">Change</th></tr></thead><tbody>
+<tr><th scope="row">Surface runoff</th><td>451 mm</td><td>323 mm</td><td>−28%</td></tr>
+<tr><th scope="row">Outflow to drains</th><td>40.1 million L</td><td>28.7 million L</td><td>−28%</td></tr>
+<tr><th scope="row">Flooding volume</th><td>0.36 million L</td><td>0.26 million L</td><td>−29%</td></tr>
+<tr><th scope="row">Evaporation</th><td>174 mm</td><td>259 mm</td><td>+49%</td></tr>
+<tr><th scope="row">Peak outflow</th><td>0.131 m³/s</td><td>0.131 m³/s</td><td>No change</td></tr>
+</tbody></table></div>
+<div class="figs two">
+<figure><button class="zoom" type="button" data-full="../images/roof-runoff-before.jpg" data-caption="Runoff with existing roofs"><img src="../images/thumbs/roof-runoff-before.jpg" width="760" height="396" loading="lazy" alt="Chart of runoff from June to October 2024 with one tall peak in August"></button><figcaption>Runoff with existing roofs</figcaption></figure>
+<figure><button class="zoom" type="button" data-full="../images/roof-runoff-after.jpg" data-caption="Runoff with green roofs"><img src="../images/thumbs/roof-runoff-after.jpg" width="760" height="407" loading="lazy" alt="Chart of runoff with green roofs, with smaller storms reduced and the August peak unchanged"></button><figcaption>Runoff with green roofs</figcaption></figure>
+</div>
+<div class="figs one narrow">
+<figure><button class="zoom" type="button" data-full="../images/roof-outfall.jpg" data-caption="Water depth at the outfall with green roofs"><img src="../images/thumbs/roof-outfall.jpg" width="760" height="420" loading="lazy" alt="Chart of water depth at the outfall over about 120 days"></button><figcaption>Water depth at the outfall with green roofs</figcaption></figure>
+</div></section>
+<section><h2>What I learned</h2>
+<p>Green roofs cut the total amount of water well, because they absorb small storms and let the water evaporate. They did not lower the biggest peak. The likely reason is that the roofs were already full when the largest August storm arrived.</p>
+<p>So green roofs can ease the everyday load on drains, but a campus would still need storage or larger drains for its worst storms. These are simulated results and have not been checked against measured flow.</p></section></div>
+</div>
+<nav class="wrap pager" aria-label="More projects">
+<a href="beas-snowmelt.html"><span>Previous project</span>Upper Beas snowmelt model</a>
+<a href="infiltration.html"><span>Next project</span>Infiltration on the PEC campus</a>
+</nav></article>
+  </main>
+  <footer class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <h2>Contact</h2>
+        <p>I'd be glad to hear about work or research in floods, rivers and drainage.</p>
+      </div>
+      <ul class="contact-list">
+        <li><span>Email</span><a href="mailto:arjunkumar.pec@gmail.com">arjunkumar.pec@gmail.com</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/arjun-kumar-8832bb315" target="_blank" rel="noopener">arjun-kumar-8832bb315</a></li>
+        <li><span>GitHub</span><a href="https://github.com/blackkoeri" target="_blank" rel="noopener">blackkoeri</a></li>
+      </ul>
+    </div>
+  </footer>
+  <dialog id="viewer" aria-label="Enlarged image">
+    <img src="data:," alt="">
+    <div class="viewer-bar">
+      <p></p>
+      <div class="viewer-buttons">
+        <button type="button" data-go="-1">Previous</button>
+        <button type="button" data-go="1">Next</button>
+        <button type="button" data-close>Close</button>
+      </div>
+    </div>
+  </dialog>
+  <script src="../script.js"></script>
+</body>
+</html>
