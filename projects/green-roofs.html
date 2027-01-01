@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Green roofs at PGIMER | Arjun Kumar</title>
   <meta name="description" content="A drainage model of the PGIMER campus in Chandigarh, comparing today&#x27;s roofs with full green-roof cover through seven monsoons.">
+  <meta name="theme-color" content="#0c2440">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Green roofs at PGIMER | Arjun Kumar">
+  <meta property="og:description" content="A drainage model of the PGIMER campus in Chandigarh, comparing today&#x27;s roofs with full green-roof cover through seven monsoons.">
+  <meta property="og:url" content="https://blackkoeri.github.io/portfolio/projects/green-roofs.html">
+  <meta property="og:image" content="https://blackkoeri.github.io/portfolio/images/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23102f54'/%3E%3Cpath d='M4 14h24c-3 7-7 9-12 9S7 21 4 14z' fill='%23f7d917'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../style.css">
 </head>
@@ -48,7 +56,14 @@
 </tbody></table></div></section>
 <section><h2>Results</h2>
 <p>Green roofs sent less water to the drains in all seven monsoons. Over the whole period the outflow fell by 18%, from 11% in the weakest year to 27% in the best.</p>
-<div class="figs one">
+<div class="tool" id="roof-tool" data-years='[[2011,58.9,49.1,0.52,0.44,"−17%","−15%"],[2012,53.0,47.1,0.8,0.54,"−11%","−32%"],[2013,58.9,49.1,0.69,0.45,"−17%","−35%"],[2014,23.4,19.5,0.41,0.2,"−17%","−51%"],[2015,38.3,30.5,0.87,0.5,"−20%","−43%"],[2016,33.6,24.4,0.54,0.2,"−27%","−62%"],[2017,35.1,27.8,0.93,0.72,"−21%","−22%"]]' hidden>
+<div class="tabs" role="group" aria-label="Choose a measure"><button type="button" data-measure="0" aria-pressed="true">Total outflow</button><button type="button" data-measure="1" aria-pressed="false">Peak flow</button></div>
+<p class="chart-title"></p>
+<p class="legend"><span class="m">Bare roofs</span><span class="c">Green roofs</span></p>
+<div class="tabs year-chart" role="group" aria-label="Choose a year"></div>
+<p class="total" aria-live="polite"></p>
+</div>
+<div class="figs one" id="roof-figure">
 <figure><button class="zoom" type="button" data-full="../images/roof-outflow.svg" data-caption="Flow out of the drains each monsoon, with bare and green roofs"><img src="../images/roof-outflow.svg" width="800" height="365" loading="lazy" alt="Bar chart of outflow in million litres with bare and green roofs. 2011: 58.9 and 49.1. 2012: 53.0 and 47.1. 2013: 58.9 and 49.1. 2014: 23.4 and 19.5. 2015: 38.3 and 30.5. 2016: 33.6 and 24.4. 2017: 35.1 and 27.8."></button><figcaption>Flow out of the drains each monsoon, with bare and green roofs</figcaption></figure>
 </div>
 <p>The highest flow fell too, by 15% to 62%. No drains flooded in either case.</p>

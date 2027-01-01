@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Upper Beas snowmelt model | Arjun Kumar</title>
   <meta name="description" content="A Python version of NASA&#x27;s Snowmelt Runoff Model that simulates daily flow in the Upper Beas from 2014 to 2020 in one continuous run.">
+  <meta name="theme-color" content="#0c2440">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Upper Beas snowmelt model | Arjun Kumar">
+  <meta property="og:description" content="A Python version of NASA&#x27;s Snowmelt Runoff Model that simulates daily flow in the Upper Beas from 2014 to 2020 in one continuous run.">
+  <meta property="og:url" content="https://blackkoeri.github.io/portfolio/projects/beas-snowmelt.html">
+  <meta property="og:image" content="https://blackkoeri.github.io/portfolio/images/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23102f54'/%3E%3Cpath d='M4 14h24c-3 7-7 9-12 9S7 21 4 14z' fill='%23f7d917'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../style.css">
 </head>
@@ -27,7 +35,14 @@
 <header class="case-head"><div class="wrap case-grid">
 <div class="case-title"><a class="back" href="../index.html#projects">All projects</a>
 <h1>Simulating river flow from Himalayan snow</h1><p class="lead">A Python version of NASA's Snowmelt Runoff Model that simulates daily flow in the Upper Beas from 2014 to 2020 in one continuous run.</p></div>
-<div class="case-cover"><img src="../images/beas-terrain.jpg" width="615" height="590" alt="Coloured elevation map of the Himalayan terrain around the Beas basin"></div>
+<div class="case-cover"><figure class="terrain" data-terrain="../images/beas-heights.png">
+          <div class="terrain-stage"><img src="../images/beas-relief.webp" width="1400" height="1200" alt="3D map of the Upper Beas basin with snow on the high ground and rivers running down to Pandoh Dam"></div>
+          <div class="terrain-controls" hidden>
+            <p><b data-month>April</b> <span data-snow></span></p>
+            <div><button type="button">Pause</button><input type="range" id="month" min="0" max="11" step="0.05" value="3" aria-label="Month of the year"></div>
+          </div>
+          <figcaption>The basin above Pandoh Dam, from the elevation model used in this project. Drag to turn it. Heights are exaggerated; snow is the 2014–2020 average, read from the chart below.</figcaption>
+        </figure></div>
 </div></header>
 <div class="wrap"><ul class="numbers"><li><b>5,108 km²</b>basin above Pandoh Dam</li><li><b>2,557</b>days simulated without a break</li><li><b>0.73</b>mean R², calibration 2014–2018</li><li><b>0.77</b>mean R², validation 2019–2020</li></ul></div>
 <div class="wrap case-body">
@@ -64,6 +79,20 @@
 </div></section>
 <section><h2>How the model works</h2>
 <p>For each day and each zone, the model adds melt from snow and runoff from rain, then blends the total with the previous day's flow. Temperature falls by 0.60 °C for every 100 m of height, and melt takes 18 hours to reach the outlet.</p>
+<div class="tool" id="melt-tool" hidden>
+<h3>Try the melt equation</h3>
+<p>Melt in a zone = degree-day factor × temperature above 0 °C × snow-covered area. Change the day and see which zones send water to the river.</p>
+<div class="tool-grid">
+<div class="sliders">
+<label for="melt-temp">Air temperature at 2,000 m <output for="melt-temp"></output></label><input type="range" id="melt-temp" min="-5" max="32" step="1" value="18">
+<label for="melt-month">Snow cover in <output for="melt-month"></output></label><input type="range" id="melt-month" min="0" max="11" step="1" value="4">
+<label for="melt-factor">Degree-day factor <output for="melt-factor"></output></label><input type="range" id="melt-factor" min="2" max="8" step="0.5" value="4.5">
+<p class="total"><b></b> of melt across the basin</p>
+</div>
+<div class="zones" role="img"></div>
+</div>
+<p class="note">A simplified version for learning. It uses this basin's zones, the 0.60 °C lapse rate and approximate average snow cover. The calibrated model also handles rain, losses and the delay to the outlet.</p>
+</div>
 <p>I checked the Python model against WinSRM itself. With the same saved inputs and settings, the daily flows for 2015, 2017 and 2018 agree to within 2 m³/s. For the other four years, the saved inputs and outputs appear to come from different runs, so they can't be compared directly.</p>
 <p>We found how quickly the river drops after a dry spell by plotting each day's flow against the next.</p>
 <div class="figs one narrow">
@@ -71,7 +100,17 @@
 </div></section>
 <section><h2>Results, year by year</h2>
 <p>A search method called differential evolution tuned ten settings for each year from 2014 to 2018: how fast snow melts, the temperature that separates rain from snow, and how much melt and rain reaches the river in each season. The average of those settings was then tested on 2019 and 2020, which played no part in the tuning. Choose a year to compare the measured and computed flow.</p>
-<div class="years"><div class="tabs" role="group" aria-label="Choose a year"><button type="button" data-panel="y2014" aria-pressed="false">2014</button><button type="button" data-panel="y2015" aria-pressed="false">2015</button><button type="button" data-panel="y2016" aria-pressed="true">2016</button><button type="button" data-panel="y2017" aria-pressed="false">2017</button><button type="button" data-panel="y2018" aria-pressed="false">2018</button><button type="button" data-panel="y2019" aria-pressed="false">2019</button><button type="button" data-panel="y2020" aria-pressed="false">2020</button></div>
+<div class="years"><p class="chart-title">Highest daily flow in each year (m³/s), with the R² for that year below</p>
+<p class="legend"><span class="m">Measured</span><span class="c">Computed</span></p>
+<div class="tabs year-chart" role="group" aria-label="Choose a year">
+<button type="button" data-panel="y2014" aria-pressed="false" aria-label="2014: highest measured flow 1,014, highest computed flow 1,108, R² 0.76"><span class="pair" style="--m:39.0%;--c:42.6%"><i></i><i></i></span><b>2014</b><small><span class="unit">R² </span>0.76</small></button>
+<button type="button" data-panel="y2015" aria-pressed="false" aria-label="2015: highest measured flow 1,045, highest computed flow 1,061, R² 0.65"><span class="pair" style="--m:40.2%;--c:40.8%"><i></i><i></i></span><b>2015</b><small><span class="unit">R² </span>0.65</small></button>
+<button type="button" data-panel="y2016" aria-pressed="true" aria-label="2016: highest measured flow 1,150, highest computed flow 744, R² 0.77"><span class="pair" style="--m:44.2%;--c:28.6%"><i></i><i></i></span><b>2016</b><small><span class="unit">R² </span>0.77</small></button>
+<button type="button" data-panel="y2017" aria-pressed="false" aria-label="2017: highest measured flow 1,094, highest computed flow 1,238, R² 0.74"><span class="pair" style="--m:42.1%;--c:47.6%"><i></i><i></i></span><b>2017</b><small><span class="unit">R² </span>0.74</small></button>
+<button type="button" data-panel="y2018" aria-pressed="false" aria-label="2018: highest measured flow 1,223, highest computed flow 1,060, R² 0.71"><span class="pair" style="--m:47.0%;--c:40.8%"><i></i><i></i></span><b>2018</b><small><span class="unit">R² </span>0.71</small></button>
+<button type="button" data-panel="y2019" aria-pressed="false" aria-label="2019: highest measured flow 2,556, highest computed flow 1,692, R² 0.73"><span class="pair" style="--m:98.3%;--c:65.1%"><i></i><i></i></span><b>2019</b><small><span class="unit">R² </span>0.73</small></button>
+<button type="button" data-panel="y2020" aria-pressed="false" aria-label="2020: highest measured flow 906, highest computed flow 925, R² 0.81"><span class="pair" style="--m:34.8%;--c:35.6%"><i></i><i></i></span><b>2020</b><small><span class="unit">R² </span>0.81</small></button>
+</div>
 <div class="panel" id="y2014" hidden>
 <button class="zoom" type="button" data-full="../images/beas-2014.jpg" data-caption="Measured and computed flow, 2014"><img src="../images/beas-2014.jpg" width="1600" height="672" loading="lazy" alt="Line chart of measured and computed daily flow at Pandoh Dam in 2014. Measured flow peaks at 1,014 cubic metres per second on 28 July and computed flow at 1,108 on 17 August"></button>
 <dl class="readout"><div><dt>Phase</dt><dd>Calibration</dd></div><div><dt>R²</dt><dd>0.76</dd></div><div><dt>Volume difference</dt><dd>+8.1%</dd></div><div><dt>Measured peak, 28 July</dt><dd>1,014 m³/s</dd></div><div><dt>Computed peak, 17 August</dt><dd>1,108 m³/s</dd></div></dl>
@@ -129,5 +168,6 @@
     </div>
   </dialog>
   <script src="../script.js"></script>
+  <script src="../terrain.js"></script>
 </body>
 </html>
