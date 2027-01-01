@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Arjun Kumar | Civil Engineer, Water and Floods</title>
   <meta name="description" content="Portfolio of Arjun Kumar, a civil engineer from Punjab Engineering College working on flood, drainage and river modelling.">
+  <meta name="theme-color" content="#0c2440">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Arjun Kumar | Civil Engineer, Water and Floods">
+  <meta property="og:description" content="Portfolio of Arjun Kumar, a civil engineer from Punjab Engineering College working on flood, drainage and river modelling.">
+  <meta property="og:url" content="https://blackkoeri.github.io/portfolio/">
+  <meta property="og:image" content="https://blackkoeri.github.io/portfolio/images/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23102f54'/%3E%3Cpath d='M4 14h24c-3 7-7 9-12 9S7 21 4 14z' fill='%23f7d917'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -24,22 +32,33 @@
   </header>
   <main id="main">
     <section class="hero" id="home">
-      <div class="hero-text">
-        <h1>Arjun Kumar</h1>
-        <p class="lead">Civil engineer working on floods, rivers and drainage.</p>
-        <p class="sub">I model how water moves through soil, cities and mountain basins, and I have seen flood protection built on site.</p>
-        <div class="actions">
-          <a class="button" href="#projects">See my projects</a>
-          <a class="button quiet" href="#contact">Contact me</a>
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <h1>Arjun Kumar</h1>
+          <p class="lead">Civil engineer working on floods, rivers and drainage.</p>
+          <p class="sub">I model how water moves through soil, cities and mountain basins, and I have seen flood protection built on site.</p>
+          <div class="actions">
+            <a class="button" href="#projects">See my projects</a>
+            <a class="button quiet" href="#contact">Contact me</a>
+          </div>
         </div>
+        <figure class="terrain" data-terrain="images/beas-heights.png">
+          <div class="terrain-stage"><img src="images/beas-relief.webp" width="1400" height="1200" alt="3D map of the Upper Beas basin with snow on the high ground and rivers running down to Pandoh Dam"></div>
+          <div class="terrain-controls" hidden>
+            <p><b data-month>April</b> <span data-snow></span></p>
+            <div><button type="button">Pause</button><input type="range" id="month" min="0" max="11" step="0.05" value="3" aria-label="Month of the year"></div>
+          </div>
+          <figcaption>The Upper Beas basin, from the elevation model in <a href="projects/beas-snowmelt.html">my snowmelt project</a>. Drag to turn it. Heights are exaggerated; snow is the 2014–2020 average.</figcaption>
+        </figure>
       </div>
-      <div class="hero-photo"><img src="images/arjun-canoe.jpg" width="1416" height="1599" alt="Arjun Kumar smiling with two thumbs up in front of the concrete canoe, which is painted with the words ASCE PEC"></div>
     </section>
 
     <!-- ABOUT ME -->
     <section class="wrap section" id="about">
-      <h2>About me</h2>
       <div class="about">
+        <img class="portrait" src="images/arjun-canoe.jpg" width="1416" height="1599" loading="lazy" alt="Arjun Kumar smiling with two thumbs up in front of the concrete canoe, which is painted with the words ASCE PEC">
+        <div class="about-text">
+        <h2>About me</h2>
         <div class="prose">
           <p>I graduated in Civil Engineering from Punjab Engineering College, Chandigarh, in 2026. My projects cover rainfall, snowmelt, drainage and infiltration, using GIS and Python. I also spent six months on site at a river bridge with its own flood and scour protection.</p>
           <p>I want to work on flood forecasting and early warning.</p>
@@ -50,6 +69,7 @@
           <div><dt>Based in</dt><dd>Chandigarh, India</dd></div>
           <div><dt>Languages</dt><dd>Hindi and English</dd></div>
         </dl>
+        </div>
       </div>
     </section>
 
@@ -58,9 +78,16 @@
       <div class="wrap section">
         <h2>Projects</h2>
         <p class="intro">Open a project to see the method, the results and more images.</p>
+        <div class="tabs" id="project-filter" role="group" aria-label="Filter projects" hidden>
+          <button type="button" data-tag="all" aria-pressed="true">All projects</button>
+          <button type="button" data-tag="model" aria-pressed="false">Water modelling</button>
+          <button type="button" data-tag="gis" aria-pressed="false">GIS</button>
+          <button type="button" data-tag="field" aria-pressed="false">Fieldwork</button>
+          <button type="button" data-tag="concrete" aria-pressed="false">Concrete and structures</button>
+        </div>
         <div class="cards">
-        <a class="card" href="projects/beas-snowmelt.html">
-          <div class="card-image"><img src="images/beas-terrain.jpg" width="615" height="590" loading="lazy" alt="Coloured elevation map of the Himalayan terrain around the Beas basin"></div>
+        <a class="card" href="projects/beas-snowmelt.html" data-tags="model gis">
+          <div class="card-image"><img src="images/beas-relief-card.jpg" width="1200" height="675" loading="lazy" alt="3D map of the Upper Beas basin with snow on the high ground"></div>
           <div class="card-text">
             <p class="field">River basin</p>
             <h3>Upper Beas snowmelt model</h3>
@@ -68,7 +95,7 @@
             <p class="key">0.77 mean R² on test years</p>
           </div>
         </a>
-        <a class="card" href="projects/green-roofs.html">
+        <a class="card" href="projects/green-roofs.html" data-tags="model gis">
           <div class="card-image"><img src="images/pgimer-map.jpg" width="936" height="526" loading="lazy" alt="QGIS map of the PGIMER campus with rooftops marked in brown"></div>
           <div class="card-text">
             <p class="field">City</p>
@@ -77,7 +104,7 @@
             <p class="key">16% less to 7% more outflow</p>
           </div>
         </a>
-        <a class="card" href="projects/infiltration.html">
+        <a class="card" href="projects/infiltration.html" data-tags="model field">
           <div class="card-image"><img src="images/thumbs/soil-rings.jpg" width="760" height="595" loading="lazy" alt="A double-ring infiltrometer filled with water in bare soil"></div>
           <div class="card-text">
             <p class="field">Soil</p>
@@ -86,7 +113,7 @@
             <p class="key">Philip's model fitted best</p>
           </div>
         </a>
-        <a class="card" href="projects/gmada-bridge.html">
+        <a class="card" href="projects/gmada-bridge.html" data-tags="field concrete">
           <div class="card-image"><img src="images/thumbs/bridge-girders.jpg" width="570" height="760" loading="lazy" alt="Rows of precast concrete girders seen from under the bridge"></div>
           <div class="card-text">
             <p class="field">On site</p>
@@ -95,7 +122,7 @@
             <p class="key">180 m bridge, eight spans</p>
           </div>
         </a>
-        <a class="card" href="projects/concrete-canoe.html">
+        <a class="card" href="projects/concrete-canoe.html" data-tags="concrete">
           <div class="card-image"><img src="images/thumbs/canoe-celebration.jpg" width="760" height="570" loading="lazy" alt="Five team members celebrating in the pool in front of the canoe"></div>
           <div class="card-text">
             <p class="field">Competition</p>
@@ -122,10 +149,10 @@
         <div>
           <h2>Skills</h2>
           <dl class="skills">
-            <div><dt>Water modelling</dt><dd>Snowmelt Runoff Model, EPA-SWMM, infiltration models, calibration and validation</dd></div>
-            <div><dt>GIS and remote sensing</dt><dd>QGIS, ArcGIS, SAGA GIS, MODIS snow cover, watershed delineation</dd></div>
+            <div><dt>Water modelling</dt><dd>Snowmelt Runoff Model, EPA-SWMM, infiltration models, calibration and validation <a href="#projects" data-tag="model">See projects</a></dd></div>
+            <div><dt>GIS and remote sensing</dt><dd>QGIS, ArcGIS, SAGA GIS, MODIS snow cover, watershed delineation <a href="#projects" data-tag="gis">See projects</a></dd></div>
             <div><dt>Programming and data</dt><dd>Python (NumPy, Pandas, Matplotlib), SQL, Power BI, Tableau, Excel</dd></div>
-            <div><dt>Field and design</dt><dd>Total station, auto-level, concrete testing, infiltrometer, AutoCAD, STAAD.Pro</dd></div>
+            <div><dt>Field and design</dt><dd>Total station, auto-level, concrete testing, infiltrometer, AutoCAD, STAAD.Pro <a href="#projects" data-tag="field">See projects</a></dd></div>
           </dl>
         </div>
       </div>
@@ -147,6 +174,8 @@
     <!-- CERTIFICATES -->
     <section class="band" id="certificates">
       <div class="wrap section">
+      <div class="recognition">
+      <div>
       <h2>Certificates and awards</h2>
       <div class="certificates">
         <!-- To add a certificate: copy from <figure> to </figure>, then change both image names, the captions and the alt text. -->
@@ -168,7 +197,9 @@
         </figure>
         <!-- Paste new certificates here. -->
       </div>
-      <h2 class="second" id="letters">Experience letters</h2>
+      </div>
+      <div>
+      <h2 id="letters">Experience letters</h2>
       <div class="certificates letters">
         <figure>
           <button class="zoom" type="button" data-full="images/letter-site.jpg" data-caption="Site Engineer internship"><img src="images/thumbs/letter-site.jpg" width="570" height="760" loading="lazy" alt="Experience certificate from Singla Constructions Ltd for Arjun Kumar"></button>
@@ -178,6 +209,8 @@
           <button class="zoom" type="button" data-full="images/letter-aakash.jpg" data-caption="Assistant Lecturer, Physics"><img src="images/thumbs/letter-aakash.jpg" width="760" height="653" loading="lazy" alt="Experience letter from Aakash Educational Services Ltd for Arjun Kumar"></button>
           <figcaption><strong>Assistant Lecturer, Physics</strong>Aakash Educational Services Ltd, 1 July to 18 September 2026</figcaption>
         </figure>
+      </div>
+      </div>
       </div>
       </div>
     </section>
@@ -237,5 +270,6 @@
     </div>
   </dialog>
   <script src="script.js"></script>
+  <script src="terrain.js"></script>
 </body>
 </html>
