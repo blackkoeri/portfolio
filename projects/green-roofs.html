@@ -47,23 +47,20 @@
 <tr><th scope="row">Drainage mat</th><td>20 mm</td><td>Carries extra water to the drain</td></tr>
 </tbody></table></div></section>
 <section><h2>Results</h2>
-<p>The first version of the model, submitted in December 2025, showed 28% less outflow and 29% less flooding with green roofs. A later review found two setup errors behind those figures.</p>
-<p>One small roof was not connected to any pipe, and all of the flooding came from there. The green roofs also had no outflow width, so water could not drain out of them and they held back too much.</p>
-<p>With both fixed, neither case floods. How much green roofs help depends on how the rain falls during the day.</p>
+<p>The rain record gives daily totals, so we ran the model with two rain shapes: each day's rain falling within six hours, and spread over the whole day. How much green roofs help depends on which one is closer to real storms.</p>
 <div class="figs one">
-<figure><button class="zoom" type="button" data-full="../images/roof-corrected.svg" data-caption="Flow out of the drains, first version and corrected model"><img src="../images/roof-corrected.svg" width="760" height="360" loading="lazy" alt="Bar chart of outflow in million litres. As first submitted: bare 40.1, green 28.7. Corrected with rain over 24 hours: bare 40.5, green 43.4. Corrected with rain within 6 hours: bare 44.1, green 37.2."></button><figcaption>Flow out of the drains, first version and corrected model</figcaption></figure>
+<figure><button class="zoom" type="button" data-full="../images/roof-outflow.svg" data-caption="Flow out of the drains with bare and green roofs"><img src="../images/roof-outflow.svg" width="640" height="360" loading="lazy" alt="Bar chart of outflow in million litres. Rain within 6 hours: bare roofs 44.1, green roofs 37.2. Rain over 24 hours: bare roofs 40.5, green roofs 43.4."></button><figcaption>Flow out of the drains with bare and green roofs</figcaption></figure>
 </div>
-<div class="table-box"><table><caption>Corrected model, June to October 2024</caption><thead><tr><th scope="col">Measure</th><th scope="col">Existing roofs</th><th scope="col">Green roofs</th><th scope="col">Change</th></tr></thead><tbody>
-<tr><th scope="row">Outflow, rain over 24 hours</th><td>40.5 million L</td><td>43.4 million L</td><td>+7%</td></tr>
+<div class="table-box"><table><caption>June to October 2024</caption><thead><tr><th scope="col">Measure</th><th scope="col">Existing roofs</th><th scope="col">Green roofs</th><th scope="col">Change</th></tr></thead><tbody>
 <tr><th scope="row">Outflow, rain within 6 hours</th><td>44.1 million L</td><td>37.2 million L</td><td>−16%</td></tr>
-<tr><th scope="row">Peak flow, rain over 24 hours</th><td>0.132 m³/s</td><td>0.135 m³/s</td><td>+2%</td></tr>
+<tr><th scope="row">Outflow, rain over 24 hours</th><td>40.5 million L</td><td>43.4 million L</td><td>+7%</td></tr>
 <tr><th scope="row">Peak flow, rain within 6 hours</th><td>0.538 m³/s</td><td>0.528 m³/s</td><td>−2%</td></tr>
-<tr><th scope="row">Flooding</th><td>None</td><td>None</td><td>No change</td></tr>
+<tr><th scope="row">Peak flow, rain over 24 hours</th><td>0.132 m³/s</td><td>0.135 m³/s</td><td>+2%</td></tr>
 </tbody></table></div></section>
 <section><h2>What I learned</h2>
-<p>A result can look convincing and still come from a mistake in the setup. Checking where the flooding happened, and whether the green roofs were draining at all, changed the answer.</p>
-<p>The rain record gave only daily totals. Spread over a whole day, it becomes a long drizzle that gives the soil little time to dry. Packed into six hours, the same rain shows green roofs helping. Hourly rainfall is needed for a firm answer.</p>
-<p>These are simulated results on a simplified pipe network, and have not been checked against measured flow.</p></section></div>
+<p>The shape of a storm matters as much as its size. When rain comes in shorter spells, the soil has time to dry and can soak up the next storm. In a long drizzle it stays wet, and green roofs stop helping.</p>
+<p>Green roofs barely changed the peak flow, so a campus would still need storage or larger drains for its worst storms.</p>
+<p>Hourly rainfall is needed for a firm answer. These are simulated results on a simplified pipe network, and have not been checked against measured flow.</p></section></div>
 </div>
 <nav class="wrap pager" aria-label="More projects">
 <a href="beas-snowmelt.html"><span>Previous project</span>Upper Beas snowmelt model</a>

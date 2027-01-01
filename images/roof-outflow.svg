@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="Segoe UI, Arial, sans-serif" font-size="15">
+<title>Flow out of the drains with bare and green roofs</title>
+<rect width="640" height="360" fill="#ffffff"/>
+<text x="40" y="30" font-size="18" font-weight="600" fill="#17212c">Flow out of the drains, million litres</text>
+<rect x="40" y="46" width="13" height="13" rx="2" fill="#257de0"/>
+<text x="59" y="58" fill="#51606e">Bare roofs</text>
+<rect x="150" y="46" width="13" height="13" rx="2" fill="#f47230"/>
+<text x="169" y="58" fill="#51606e">Green roofs</text>
+<path d="M110 300V118.8q0-4 4-4h64q4 0 4 4V300z" fill="#257de0"/>
+<text x="146" y="106.8" text-anchor="middle" fill="#17212c">44.1</text>
+<path d="M186 300V147.8q0-4 4-4h64q4 0 4 4V300z" fill="#f47230"/>
+<text x="222" y="135.8" text-anchor="middle" fill="#17212c">37.2</text>
+<text x="184" y="324" text-anchor="middle" font-weight="600" fill="#17212c">Rain within 6 hours</text>
+<text x="184" y="345" text-anchor="middle" fill="#51606e">−16% with green roofs</text>
+<path d="M380 300V133.9q0-4 4-4h64q4 0 4 4V300z" fill="#257de0"/>
+<text x="416" y="121.9" text-anchor="middle" fill="#17212c">40.5</text>
+<path d="M456 300V121.7q0-4 4-4h64q4 0 4 4V300z" fill="#f47230"/>
+<text x="492" y="109.7" text-anchor="middle" fill="#17212c">43.4</text>
+<text x="454" y="324" text-anchor="middle" font-weight="600" fill="#17212c">Rain over 24 hours</text>
+<text x="454" y="345" text-anchor="middle" fill="#51606e">+7% with green roofs</text>
+<line x1="40" x2="600" y1="300" y2="300" stroke="#51606e"/>
+</svg>
