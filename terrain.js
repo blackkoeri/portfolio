@@ -81,7 +81,7 @@
         q.xz=mat2(view.x,-view.y,view.y,view.x)*q.xz;
         q.yz=mat2(view.z,view.w,-view.w,view.z)*q.yz;
         q.z-=lens.y;
-        gl_Position=vec4(3.*q.x/lens.x, 3.*q.y, -1.02*q.z-20., -q.z);
+        gl_Position=vec4(3.*q.x/lens.x, 3.*q.y+.09*-q.z, -1.02*q.z-20., -q.z);
       }`);
     add(gl.FRAGMENT_SHADER, `
       precision highp float; uniform sampler2D surface, snow; uniform vec2 size; varying vec2 uv; varying float top;
@@ -91,14 +91,14 @@
       void main(){
         if(top<.98){ gl_FragColor=vec4(mix(vec3(.055,.15,.25),vec3(.16,.31,.44),top),1.); return; }
         vec4 s=texture2D(surface,uv); vec2 g=(s.rg-.502)*2.; vec3 n=vec3(g,sqrt(max(0.,1.-dot(g,g)))); float h=s.a;
-        float light=.34+.86*max(0.,dot(n,normalize(vec3(-.62,-.45,.64))));
-        vec3 land=mix(vec3(.23,.37,.33),vec3(.40,.45,.43),smoothstep(.12,.45,h));
-        land=mix(land,vec3(.52,.56,.60),smoothstep(.42,.75,h));
+        float light=.5+.78*max(0.,dot(n,normalize(vec3(-.62,-.45,.64))));
+        vec3 land=mix(vec3(.25,.47,.38),vec3(.46,.55,.50),smoothstep(.10,.45,h));
+        land=mix(land,vec3(.60,.64,.68),smoothstep(.42,.75,h));
         vec2 m=uv*size;
         float patchy=.5+(noise(m*.09)-.5)*.75+(noise(m*.28)-.5)*.45+(noise(m*.7)-.5)*.2+g.y*.28;
         float cover=texture2D(snow,vec2(h,.5)).r;
         float white=smoothstep(patchy-.09,patchy+.09,cover*1.16-.08);
-        vec3 colour=mix(land*light, mix(vec3(.50,.66,.82),vec3(1.),smoothstep(.3,1.,light))*min(1.,light+.28), white);
+        vec3 colour=mix(land*light, mix(vec3(.58,.73,.88),vec3(1.),smoothstep(.3,1.,light))*min(1.,light+.28), white);
         colour=mix(colour,vec3(.33,.78,1.),smoothstep(.25,.75,s.b));
         gl_FragColor=vec4(colour,1.);
       }`);
@@ -185,7 +185,7 @@
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       setSnow();
-      const aspect = width / tall, away = 3 * Math.max(54 / aspect, 43) + 20;
+      const aspect = width / tall, away = 3 * Math.max(51 / aspect, 37) + 14;
       const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
       gl.uniform4f(viewAt, cy, sy, cp, sp);
       gl.uniform2f(lensAt, aspect, away);
@@ -194,7 +194,7 @@
       // Keep the label on the basin outlet.
       const x0 = (81 - W / 2) * KM, z0 = (463 - H / 2) * KM, y0 = (1.1 - 2.6) * RISE;
       const x = cy * x0 + sy * z0, z1 = -sy * x0 + cy * z0, y = cp * y0 - sp * z1, z = sp * y0 + cp * z1 - away;
-      dam.style.transform = `translate(${((3 * x) / aspect / -z * 0.5 + 0.5) * width}px, ${(0.5 - (3 * y) / -z * 0.5) * tall}px)`;
+      dam.style.transform = `translate(${((3 * x) / aspect / -z * 0.5 + 0.5) * width}px, ${(0.455 - (3 * y) / -z * 0.5) * tall}px)`;
       if (playing && seen) ask();
     }
     function ask() { if (!queued) { queued = true; requestAnimationFrame(draw); } }

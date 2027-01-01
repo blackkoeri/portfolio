@@ -1,22 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="Segoe UI, Arial, sans-serif" font-size="15">
-<title>Flow out of the drains with bare and green roofs</title>
-<rect width="640" height="360" fill="#ffffff"/>
-<text x="40" y="30" font-size="18" font-weight="600" fill="#17212c">Flow out of the drains, million litres</text>
-<rect x="40" y="46" width="13" height="13" rx="2" fill="#257de0"/>
-<text x="59" y="58" fill="#51606e">Bare roofs</text>
-<rect x="150" y="46" width="13" height="13" rx="2" fill="#f47230"/>
-<text x="169" y="58" fill="#51606e">Green roofs</text>
-<path d="M110 300V118.8q0-4 4-4h64q4 0 4 4V300z" fill="#257de0"/>
-<text x="146" y="106.8" text-anchor="middle" fill="#17212c">44.1</text>
-<path d="M186 300V147.8q0-4 4-4h64q4 0 4 4V300z" fill="#f47230"/>
-<text x="222" y="135.8" text-anchor="middle" fill="#17212c">37.2</text>
-<text x="184" y="324" text-anchor="middle" font-weight="600" fill="#17212c">Rain within 6 hours</text>
-<text x="184" y="345" text-anchor="middle" fill="#51606e">−16% with green roofs</text>
-<path d="M380 300V133.9q0-4 4-4h64q4 0 4 4V300z" fill="#257de0"/>
-<text x="416" y="121.9" text-anchor="middle" fill="#17212c">40.5</text>
-<path d="M456 300V121.7q0-4 4-4h64q4 0 4 4V300z" fill="#f47230"/>
-<text x="492" y="109.7" text-anchor="middle" fill="#17212c">43.4</text>
-<text x="454" y="324" text-anchor="middle" font-weight="600" fill="#17212c">Rain over 24 hours</text>
-<text x="454" y="345" text-anchor="middle" fill="#51606e">+7% with green roofs</text>
-<line x1="40" x2="600" y1="300" y2="300" stroke="#51606e"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 365" font-family="Segoe UI, Arial, sans-serif" font-size="15">
+<title>Flow out of the drains with bare and green roofs, 2011 to 2017</title>
+<rect width="800" height="365" fill="#ffffff"/>
+<text x="30" y="30" font-size="18" font-weight="600" fill="#17212c">Flow out of the drains each monsoon, million litres</text>
+<rect x="30" y="46" width="13" height="13" rx="2" fill="#257de0"/>
+<text x="49" y="58" fill="#51606e">Bare roofs</text>
+<rect x="140" y="46" width="13" height="13" rx="2" fill="#f47230"/>
+<text x="159" y="58" fill="#51606e">Green roofs</text>
+<path d="M40 300V91.9q0-4 4-4h32q4 0 4 4V300z" fill="#257de0"/>
+<text x="60" y="80.9" text-anchor="middle" font-size="13" fill="#17212c">58.9</text>
+<path d="M82 300V127.4q0-4 4-4h32q4 0 4 4V300z" fill="#f47230"/>
+<text x="102" y="116.4" text-anchor="middle" font-size="13" fill="#17212c">49.1</text>
+<text x="81" y="323" text-anchor="middle" font-weight="600" fill="#17212c">2011</text>
+<text x="81" y="344" text-anchor="middle" fill="#51606e">−17%</text>
+<path d="M146 300V113.2q0-4 4-4h32q4 0 4 4V300z" fill="#257de0"/>
+<text x="166" y="102.2" text-anchor="middle" font-size="13" fill="#17212c">53.0</text>
+<path d="M188 300V134.5q0-4 4-4h32q4 0 4 4V300z" fill="#f47230"/>
+<text x="208" y="123.5" text-anchor="middle" font-size="13" fill="#17212c">47.1</text>
+<text x="187" y="323" text-anchor="middle" font-weight="600" fill="#17212c">2012</text>
+<text x="187" y="344" text-anchor="middle" fill="#51606e">−11%</text>
+<path d="M252 300V91.8q0-4 4-4h32q4 0 4 4V300z" fill="#257de0"/>
+<text x="272" y="80.8" text-anchor="middle" font-size="13" fill="#17212c">58.9</text>
+<path d="M294 300V127.4q0-4 4-4h32q4 0 4 4V300z" fill="#f47230"/>
+<text x="314" y="116.4" text-anchor="middle" font-size="13" fill="#17212c">49.1</text>
+<text x="293" y="323" text-anchor="middle" font-weight="600" fill="#17212c">2013</text>
+<text x="293" y="344" text-anchor="middle" fill="#51606e">−17%</text>
+<path d="M358 300V219.9q0-4 4-4h32q4 0 4 4V300z" fill="#257de0"/>
+<text x="378" y="208.9" text-anchor="middle" font-size="13" fill="#17212c">23.4</text>
+<path d="M400 300V233.9q0-4 4-4h32q4 0 4 4V300z" fill="#f47230"/>
+<text x="420" y="222.9" text-anchor="middle" font-size="13" fill="#17212c">19.5</text>
+<text x="399" y="323" text-anchor="middle" font-weight="600" fill="#17212c">2014</text>
+<text x="399" y="344" text-anchor="middle" fill="#51606e">−17%</text>
+<path d="M464 300V166.3q0-4 4-4h32q4 0 4 4V300z" fill="#257de0"/>
+<text x="484" y="155.3" text-anchor="middle" font-size="13" fill="#17212c">38.3</text>
+<path d="M506 300V194.3q0-4 4-4h32q4 0 4 4V300z" fill="#f47230"/>
+<text x="526" y="183.3" text-anchor="middle" font-size="13" fill="#17212c">30.5</text>
+<text x="505" y="323" text-anchor="middle" font-weight="600" fill="#17212c">2015</text>
+<text x="505" y="344" text-anchor="middle" fill="#51606e">−20%</text>
+<path d="M570 300V182.9q0-4 4-4h32q4 0 4 4V300z" fill="#257de0"/>
+<text x="590" y="171.9" text-anchor="middle" font-size="13" fill="#17212c">33.6</text>
+<path d="M612 300V216.2q0-4 4-4h32q4 0 4 4V300z" fill="#f47230"/>
+<text x="632" y="205.2" text-anchor="middle" font-size="13" fill="#17212c">24.4</text>
+<text x="611" y="323" text-anchor="middle" font-weight="600" fill="#17212c">2016</text>
+<text x="611" y="344" text-anchor="middle" fill="#51606e">−27%</text>
+<path d="M676 300V177.5q0-4 4-4h32q4 0 4 4V300z" fill="#257de0"/>
+<text x="696" y="166.5" text-anchor="middle" font-size="13" fill="#17212c">35.1</text>
+<path d="M718 300V203.9q0-4 4-4h32q4 0 4 4V300z" fill="#f47230"/>
+<text x="738" y="192.9" text-anchor="middle" font-size="13" fill="#17212c">27.8</text>
+<text x="717" y="323" text-anchor="middle" font-weight="600" fill="#17212c">2017</text>
+<text x="717" y="344" text-anchor="middle" fill="#51606e">−21%</text>
+<line x1="30" x2="770" y1="300" y2="300" stroke="#51606e"/>
 </svg>

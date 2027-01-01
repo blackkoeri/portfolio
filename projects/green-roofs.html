@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Green roofs at PGIMER | Arjun Kumar</title>
-  <meta name="description" content="A drainage model of the PGIMER campus in Chandigarh, comparing today&#x27;s roofs with full green-roof cover over the 2024 monsoon.">
+  <meta name="description" content="A drainage model of the PGIMER campus in Chandigarh, comparing today&#x27;s roofs with full green-roof cover through seven monsoons.">
   <meta name="theme-color" content="#0c2440">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Green roofs at PGIMER | Arjun Kumar">
-  <meta property="og:description" content="A drainage model of the PGIMER campus in Chandigarh, comparing today&#x27;s roofs with full green-roof cover over the 2024 monsoon.">
+  <meta property="og:description" content="A drainage model of the PGIMER campus in Chandigarh, comparing today&#x27;s roofs with full green-roof cover through seven monsoons.">
   <meta property="og:url" content="https://blackkoeri.github.io/portfolio/projects/green-roofs.html">
   <meta property="og:image" content="https://blackkoeri.github.io/portfolio/images/share.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -34,12 +34,12 @@
 <article>
 <header class="case-head"><div class="wrap case-grid">
 <div class="case-title"><a class="back" href="../index.html#projects">All projects</a>
-<h1>Green roofs to relieve city drains</h1><p class="lead">A drainage model of the PGIMER campus in Chandigarh, comparing today's roofs with full green-roof cover over the 2024 monsoon.</p></div>
+<h1>Green roofs to relieve city drains</h1><p class="lead">A drainage model of the PGIMER campus in Chandigarh, comparing today's roofs with full green-roof cover through seven monsoons.</p></div>
 <div class="case-cover"><img src="../images/pgimer-map.jpg" width="936" height="526" alt="QGIS map of the PGIMER campus with rooftops marked in brown"></div>
 </div></header>
-<div class="wrap"><ul class="numbers"><li><b>26</b>rooftops mapped, about 9 ha</li><li><b>−16% to +7%</b>change in outflow with green roofs</li><li><b>About 2%</b>change in peak flow</li><li><b>624 mm</b>of rain modelled</li></ul></div>
+<div class="wrap"><ul class="numbers"><li><b>26</b>rooftops mapped, about 9 ha</li><li><b>18%</b>less outflow to the drains overall</li><li><b>15–62%</b>lower peak flow, depending on the year</li><li><b>7</b>monsoons of hourly rain, 2011 to 2017</li></ul></div>
 <div class="wrap case-body">
-<aside><dl class="facts"><div><dt>When</dt><dd>Aug–Dec 2025</dd></div><div><dt>Type</dt><dd>Major Project I, team of two</dd></div><div><dt>Supervisor</dt><dd>Dr Mohit Kumar</dd></div><div><dt>Tools</dt><dd>EPA-SWMM, QGIS</dd></div><div><dt>Period modelled</dt><dd>1 June to 1 October 2024, 624 mm of rain</dd></div></dl></aside>
+<aside><dl class="facts"><div><dt>When</dt><dd>Aug–Dec 2025</dd></div><div><dt>Type</dt><dd>Major Project I, team of two</dd></div><div><dt>Supervisor</dt><dd>Dr Mohit Kumar</dd></div><div><dt>Tools</dt><dd>EPA-SWMM, QGIS</dd></div><div><dt>Code</dt><dd><a href="https://github.com/blackkoeri/green-roof-swmm">green-roof-swmm on GitHub</a></dd></div><div><dt>Period modelled</dt><dd>June to September, 2011 to 2017, with hourly rain</dd></div></dl></aside>
 <div class="story">
 <section><h2>The problem</h2>
 <p>Hard roofs send nearly all their rain straight to the drains. On a large campus such as PGIMER, a heavy monsoon can overload a network that was built for less. We asked how much a layer of soil and plants on the roofs would help.</p></section>
@@ -55,20 +55,32 @@
 <tr><th scope="row">Drainage mat</th><td>20 mm</td><td>Carries extra water to the drain</td></tr>
 </tbody></table></div></section>
 <section><h2>Results</h2>
-<p>The rain record gives daily totals, so we ran the model with two rain shapes: each day's rain falling within six hours, and spread over the whole day. How much green roofs help depends on which one is closer to real storms.</p>
-<div class="figs one">
-<figure><button class="zoom" type="button" data-full="../images/roof-outflow.svg" data-caption="Flow out of the drains with bare and green roofs"><img src="../images/roof-outflow.svg" width="640" height="360" loading="lazy" alt="Bar chart of outflow in million litres. Rain within 6 hours: bare roofs 44.1, green roofs 37.2. Rain over 24 hours: bare roofs 40.5, green roofs 43.4."></button><figcaption>Flow out of the drains with bare and green roofs</figcaption></figure>
+<p>Green roofs sent less water to the drains in all seven monsoons. Over the whole period the outflow fell by 18%, from 11% in the weakest year to 27% in the best.</p>
+<div class="tool" id="roof-tool" data-years='[[2011,58.9,49.1,0.52,0.44,"−17%","−15%"],[2012,53.0,47.1,0.8,0.54,"−11%","−32%"],[2013,58.9,49.1,0.69,0.45,"−17%","−35%"],[2014,23.4,19.5,0.41,0.2,"−17%","−51%"],[2015,38.3,30.5,0.87,0.5,"−20%","−43%"],[2016,33.6,24.4,0.54,0.2,"−27%","−62%"],[2017,35.1,27.8,0.93,0.72,"−21%","−22%"]]' hidden>
+<div class="tabs" role="group" aria-label="Choose a measure"><button type="button" data-measure="0" aria-pressed="true">Total outflow</button><button type="button" data-measure="1" aria-pressed="false">Peak flow</button></div>
+<p class="chart-title"></p>
+<p class="legend"><span class="m">Bare roofs</span><span class="c">Green roofs</span></p>
+<div class="tabs year-chart" role="group" aria-label="Choose a year"></div>
+<p class="total" aria-live="polite"></p>
 </div>
-<div class="table-box"><table><caption>June to October 2024</caption><thead><tr><th scope="col">Measure</th><th scope="col">Existing roofs</th><th scope="col">Green roofs</th><th scope="col">Change</th></tr></thead><tbody>
-<tr><th scope="row">Outflow, rain within 6 hours</th><td>44.1 million L</td><td>37.2 million L</td><td>−16%</td></tr>
-<tr><th scope="row">Outflow, rain over 24 hours</th><td>40.5 million L</td><td>43.4 million L</td><td>+7%</td></tr>
-<tr><th scope="row">Peak flow, rain within 6 hours</th><td>0.538 m³/s</td><td>0.528 m³/s</td><td>−2%</td></tr>
-<tr><th scope="row">Peak flow, rain over 24 hours</th><td>0.132 m³/s</td><td>0.135 m³/s</td><td>+2%</td></tr>
-</tbody></table></div></section>
+<div class="figs one" id="roof-figure">
+<figure><button class="zoom" type="button" data-full="../images/roof-outflow.svg" data-caption="Flow out of the drains each monsoon, with bare and green roofs"><img src="../images/roof-outflow.svg" width="800" height="365" loading="lazy" alt="Bar chart of outflow in million litres with bare and green roofs. 2011: 58.9 and 49.1. 2012: 53.0 and 47.1. 2013: 58.9 and 49.1. 2014: 23.4 and 19.5. 2015: 38.3 and 30.5. 2016: 33.6 and 24.4. 2017: 35.1 and 27.8."></button><figcaption>Flow out of the drains each monsoon, with bare and green roofs</figcaption></figure>
+</div>
+<p>The highest flow fell too, by 15% to 62%. No drains flooded in either case.</p>
+<div class="table-box"><table><caption>June to September, 2011 to 2017</caption><thead><tr><th scope="col">Year</th><th scope="col">Rain</th><th scope="col">Change in outflow</th><th scope="col">Peak flow, existing roofs</th><th scope="col">Peak flow, green roofs</th><th scope="col">Change in peak</th></tr></thead><tbody>
+<tr><th scope="row">2011</th><td>796&nbsp;mm</td><td>−17%</td><td>0.52 m³/s</td><td>0.44 m³/s</td><td>−15%</td></tr>
+<tr><th scope="row">2012</th><td>711&nbsp;mm</td><td>−11%</td><td>0.80 m³/s</td><td>0.54 m³/s</td><td>−32%</td></tr>
+<tr><th scope="row">2013</th><td>814&nbsp;mm</td><td>−17%</td><td>0.69 m³/s</td><td>0.45 m³/s</td><td>−35%</td></tr>
+<tr><th scope="row">2014</th><td>326&nbsp;mm</td><td>−17%</td><td>0.41 m³/s</td><td>0.20 m³/s</td><td>−51%</td></tr>
+<tr><th scope="row">2015</th><td>526&nbsp;mm</td><td>−20%</td><td>0.87 m³/s</td><td>0.50 m³/s</td><td>−43%</td></tr>
+<tr><th scope="row">2016</th><td>482&nbsp;mm</td><td>−27%</td><td>0.54 m³/s</td><td>0.20 m³/s</td><td>−62%</td></tr>
+<tr><th scope="row">2017</th><td>478&nbsp;mm</td><td>−21%</td><td>0.93 m³/s</td><td>0.72 m³/s</td><td>−22%</td></tr>
+</tbody></table></div>
+<p class="note">Five days of rain are missing from the 2017 record and were counted as dry.</p></section>
 <section><h2>What I learned</h2>
-<p>The shape of a storm matters as much as its size. When rain comes in shorter spells, the soil has time to dry and can soak up the next storm. In a long drizzle it stays wet, and green roofs stop helping.</p>
-<p>Green roofs barely changed the peak flow, so a campus would still need storage or larger drains for its worst storms.</p>
-<p>Hourly rainfall is needed for a firm answer. These are simulated results on a simplified pipe network, and have not been checked against measured flow.</p></section></div>
+<p>The timing of rain matters as much as the amount. Real storms come in bursts with dry spells between them, which give the soil time to dry and take up the next storm. When the same rain is spread evenly over each day, that benefit disappears, so hourly data is essential.</p>
+<p>Green roofs still let most of the water through, so a campus would also need storage or larger drains for its worst storms.</p>
+<p>These are simulated results on a simplified pipe network, and have not been checked against measured flow.</p></section></div>
 </div>
 <nav class="wrap pager" aria-label="More projects">
 <a href="beas-snowmelt.html"><span>Previous project</span>Upper Beas snowmelt model</a>
