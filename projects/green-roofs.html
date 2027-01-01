@@ -29,7 +29,7 @@
 <h1>Green roofs to relieve city drains</h1><p class="lead">A drainage model of the PGIMER campus in Chandigarh, comparing today's roofs with full green-roof cover over the 2024 monsoon.</p></div>
 <div class="case-cover"><img src="../images/pgimer-map.jpg" width="936" height="526" alt="QGIS map of the PGIMER campus with rooftops marked in brown"></div>
 </div></header>
-<div class="wrap"><ul class="numbers"><li><b>26</b>rooftops mapped, about 9 ha</li><li><b>28%</b>less surface runoff</li><li><b>28%</b>less outflow to drains</li><li><b>29%</b>less flooding volume</li></ul></div>
+<div class="wrap"><ul class="numbers"><li><b>26</b>rooftops mapped, about 9 ha</li><li><b>−16% to +7%</b>change in outflow with green roofs</li><li><b>About 2%</b>change in peak flow</li><li><b>624 mm</b>of rain modelled</li></ul></div>
 <div class="wrap case-body">
 <aside><dl class="facts"><div><dt>When</dt><dd>Aug–Dec 2025</dd></div><div><dt>Type</dt><dd>Major Project I, team of two</dd></div><div><dt>Supervisor</dt><dd>Dr Mohit Kumar</dd></div><div><dt>Tools</dt><dd>EPA-SWMM, QGIS</dd></div><div><dt>Period modelled</dt><dd>1 June to 1 October 2024, 624 mm of rain</dd></div></dl></aside>
 <div class="story">
@@ -47,23 +47,23 @@
 <tr><th scope="row">Drainage mat</th><td>20 mm</td><td>Carries extra water to the drain</td></tr>
 </tbody></table></div></section>
 <section><h2>Results</h2>
-<div class="table-box"><table><caption>June to October 2024</caption><thead><tr><th scope="col">Measure</th><th scope="col">Existing roofs</th><th scope="col">Green roofs</th><th scope="col">Change</th></tr></thead><tbody>
-<tr><th scope="row">Surface runoff</th><td>451 mm</td><td>323 mm</td><td>−28%</td></tr>
-<tr><th scope="row">Outflow to drains</th><td>40.1 million L</td><td>28.7 million L</td><td>−28%</td></tr>
-<tr><th scope="row">Flooding volume</th><td>0.36 million L</td><td>0.26 million L</td><td>−29%</td></tr>
-<tr><th scope="row">Evaporation</th><td>174 mm</td><td>259 mm</td><td>+49%</td></tr>
-<tr><th scope="row">Peak outflow</th><td>0.131 m³/s</td><td>0.131 m³/s</td><td>No change</td></tr>
-</tbody></table></div>
-<div class="figs two">
-<figure><button class="zoom" type="button" data-full="../images/roof-runoff-before.jpg" data-caption="Runoff with existing roofs"><img src="../images/thumbs/roof-runoff-before.jpg" width="760" height="396" loading="lazy" alt="Chart of runoff from June to October 2024 with one tall peak in August"></button><figcaption>Runoff with existing roofs</figcaption></figure>
-<figure><button class="zoom" type="button" data-full="../images/roof-runoff-after.jpg" data-caption="Runoff with green roofs"><img src="../images/thumbs/roof-runoff-after.jpg" width="760" height="407" loading="lazy" alt="Chart of runoff with green roofs, with smaller storms reduced and the August peak unchanged"></button><figcaption>Runoff with green roofs</figcaption></figure>
+<p>The first version of the model, submitted in December 2025, showed 28% less outflow and 29% less flooding with green roofs. A later review found two setup errors behind those figures.</p>
+<p>One small roof was not connected to any pipe, and all of the flooding came from there. The green roofs also had no outflow width, so water could not drain out of them and they held back too much.</p>
+<p>With both fixed, neither case floods. How much green roofs help depends on how the rain falls during the day.</p>
+<div class="figs one">
+<figure><button class="zoom" type="button" data-full="../images/roof-corrected.svg" data-caption="Flow out of the drains, first version and corrected model"><img src="../images/roof-corrected.svg" width="760" height="360" loading="lazy" alt="Bar chart of outflow in million litres. As first submitted: bare 40.1, green 28.7. Corrected with rain over 24 hours: bare 40.5, green 43.4. Corrected with rain within 6 hours: bare 44.1, green 37.2."></button><figcaption>Flow out of the drains, first version and corrected model</figcaption></figure>
 </div>
-<div class="figs one narrow">
-<figure><button class="zoom" type="button" data-full="../images/roof-outfall.jpg" data-caption="Water depth at the outfall with green roofs"><img src="../images/thumbs/roof-outfall.jpg" width="760" height="420" loading="lazy" alt="Chart of water depth at the outfall over about 120 days"></button><figcaption>Water depth at the outfall with green roofs</figcaption></figure>
-</div></section>
+<div class="table-box"><table><caption>Corrected model, June to October 2024</caption><thead><tr><th scope="col">Measure</th><th scope="col">Existing roofs</th><th scope="col">Green roofs</th><th scope="col">Change</th></tr></thead><tbody>
+<tr><th scope="row">Outflow, rain over 24 hours</th><td>40.5 million L</td><td>43.4 million L</td><td>+7%</td></tr>
+<tr><th scope="row">Outflow, rain within 6 hours</th><td>44.1 million L</td><td>37.2 million L</td><td>−16%</td></tr>
+<tr><th scope="row">Peak flow, rain over 24 hours</th><td>0.132 m³/s</td><td>0.135 m³/s</td><td>+2%</td></tr>
+<tr><th scope="row">Peak flow, rain within 6 hours</th><td>0.538 m³/s</td><td>0.528 m³/s</td><td>−2%</td></tr>
+<tr><th scope="row">Flooding</th><td>None</td><td>None</td><td>No change</td></tr>
+</tbody></table></div></section>
 <section><h2>What I learned</h2>
-<p>Green roofs cut the total amount of water well, because they absorb small storms and let the water evaporate. They did not lower the biggest peak. The likely reason is that the roofs were already full when the largest August storm arrived.</p>
-<p>So green roofs can ease the everyday load on drains, but a campus would still need storage or larger drains for its worst storms. These are simulated results and have not been checked against measured flow.</p></section></div>
+<p>A result can look convincing and still come from a mistake in the setup. Checking where the flooding happened, and whether the green roofs were draining at all, changed the answer.</p>
+<p>The rain record gave only daily totals. Spread over a whole day, it becomes a long drizzle that gives the soil little time to dry. Packed into six hours, the same rain shows green roofs helping. Hourly rainfall is needed for a firm answer.</p>
+<p>These are simulated results on a simplified pipe network, and have not been checked against measured flow.</p></section></div>
 </div>
 <nav class="wrap pager" aria-label="More projects">
 <a href="beas-snowmelt.html"><span>Previous project</span>Upper Beas snowmelt model</a>
