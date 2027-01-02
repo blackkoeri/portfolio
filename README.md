@@ -1,14 +1,14 @@
 # Arjun Kumar: portfolio website
 
-**See the website: [blackkoeri.github.io/portfolio](https://blackkoeri.github.io/portfolio/)**
+**See the website: [arjunkumar.tech](https://arjunkumar.tech/)**
 
 I am a civil engineer working on floods, rivers and drainage. The site shows my projects, certificates and photos.
 
-- [Simulating river flow from Himalayan snow](https://blackkoeri.github.io/portfolio/projects/beas-snowmelt.html)
-- [Green roofs to relieve city drains](https://blackkoeri.github.io/portfolio/projects/green-roofs.html)
-- [Which infiltration model fits the ground?](https://blackkoeri.github.io/portfolio/projects/infiltration.html)
-- [Six months on a river bridge](https://blackkoeri.github.io/portfolio/projects/gmada-bridge.html)
-- [Buoyancé, a concrete canoe that floats](https://blackkoeri.github.io/portfolio/projects/concrete-canoe.html)
+- [Simulating river flow from Himalayan snow](https://arjunkumar.tech/projects/beas-snowmelt.html)
+- [Green roofs to relieve city drains](https://arjunkumar.tech/projects/green-roofs.html)
+- [Which infiltration model fits the ground?](https://arjunkumar.tech/projects/infiltration.html)
+- [Six months on a river bridge](https://arjunkumar.tech/projects/gmada-bridge.html)
+- [Buoyancé, a concrete canoe that floats](https://arjunkumar.tech/projects/concrete-canoe.html)
 
 # How to edit this site
 
